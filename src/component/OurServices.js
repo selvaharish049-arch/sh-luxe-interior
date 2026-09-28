@@ -1,55 +1,77 @@
 import React from 'react';
 import './OurServices.css';
 
+const servicesData = [
+  {
+    id: 1,
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c5a059" strokeWidth="1.6">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        <path d="M9 12l2 2 4-4"></path>
+      </svg>
+    ),
+    title: 'Only Premium Materials',
+    sub: 'Certified Wood & Teak'
+  },
+  {
+    id: 2,
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c5a059" strokeWidth="1.6">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </svg>
+    ),
+    title: 'Fast Consultation',
+    sub: 'Quick Design Quotes'
+  },
+  {
+    id: 3,
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c5a059" strokeWidth="1.6">
+        <path d="M2 4l3 12h14l3-12-6 7-4-5-4 5-6-7z"></path>
+      </svg>
+    ),
+    title: 'Personalized Design',
+    sub: 'Bespoke Architecture'
+  },
+  {
+    id: 4,
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c5a059" strokeWidth="1.6">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+      </svg>
+    ),
+    title: 'Pristine Finish',
+    sub: '5-Year Guarantee'
+  },
+  {
+    id: 5,
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c5a059" strokeWidth="1.6">
+        <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+      </svg>
+    ),
+    title: 'VIP Concierge',
+    sub: '24/7 Priority Assistance'
+  }
+];
+
 const OurServices = () => {
   return (
-    <div className="services-wrapper">
-      <div className="services-header">
-        <h2>Our Services</h2>
-      </div>
-
-      <div className="services-container">
-        {/* Interior Design */}
-        <div className="service-box">
-          <div className="service-icon-circle">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#8a7c75" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="4" y="4" width="16" height="16" rx="1" />
-              <path d="M4 16l4.5-4.5a1 1 0 0 1 1.4 0l4.2 4.2" />
-              <path d="M12 13l2.5-2.5a1 1 0 0 1 1.4 0L20 15" />
-              <circle cx="9" cy="9" r="1.5" />
-            </svg>
+    <div className="luxe-features-wrapper" id="services">
+      <div className="luxe-features-container">
+        {servicesData.map((item) => (
+          <div key={item.id} className="luxe-feature-box">
+            <div className="luxe-feature-icon-wrapper">
+              {item.icon}
+            </div>
+            <div className="luxe-feature-text">
+              <h5 className="luxe-feature-title">{item.title}</h5>
+              <span className="luxe-feature-sub">{item.sub}</span>
+            </div>
           </div>
-          <h4 className="service-title">Interior Design</h4>
-        </div>
-
-        {/* Space Planning */}
-        <div className="service-box">
-          <div className="service-icon-circle">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#8a7c75" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="1" />
-              <path d="M9 3v18" />
-              <path d="M9 12h12" />
-              <path d="M3 10h6" />
-              <path d="M15 12v9" />
-            </svg>
-          </div>
-          <h4 className="service-title">Space Planning</h4>
-        </div>
-
-        {/* Custom Furniture */}
-        <div className="service-box">
-          <div className="service-icon-circle">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#8a7c75" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M6 18V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11" />
-              <rect x="4" y="14" width="16" height="4" rx="1" />
-              <path d="M4 14V11a2 2 0 0 1 2-2" />
-              <path d="M20 14V11a2 2 0 0 1-2-2" />
-              <path d="M6 18v3" />
-              <path d="M18 18v3" />
-            </svg>
-          </div>
-          <h4 className="service-title">Custom Furniture</h4>
-        </div>
+        ))}
       </div>
     </div>
   );

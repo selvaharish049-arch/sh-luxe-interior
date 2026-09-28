@@ -1,59 +1,127 @@
-.bottom-footer {
-  background-color: #f4f4f4; /* லேசான சாம்பல் நிறம் */
-  padding: 40px 20px;
-  border-top: 1px solid #ddd;
-  margin-top: 50px;
+/* Luxury Dark Footer matching reference bottom */
+.luxe-footer {
+  width: 100%;
+  background: #060608;
+  border-top: 1px solid rgba(197, 160, 89, 0.25);
+  padding: 40px 0 20px 0;
+  color: #888899;
 }
 
-.footer-content {
-  max-width: 1200px;
+.luxe-footer-container {
+  max-width: 1400px;
   margin: 0 auto;
+  padding: 0 30px;
   display: flex;
   justify-content: space-between;
-  gap: 40px;
+  align-items: center;
+  gap: 30px;
+  box-sizing: border-box;
 }
 
-.footer-logo {
-  font-size: 24px;
-  color: #333;
-  margin-bottom: 10px;
+.luxe-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.footer-links {
+.luxe-footer-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.luxe-footer-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.luxe-footer-sub {
+  font-family: 'Outfit', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--primary-gold, #c5a059);
+  letter-spacing: 2.5px;
+}
+
+.luxe-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.luxe-footer-link {
+  font-family: 'Outfit', sans-serif;
+  font-size: 12.5px;
+  color: #a0a0aa;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.luxe-footer-link:hover {
+  color: var(--bright-gold, #e5c178);
+}
+
+.luxe-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.luxe-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.luxe-social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #121218;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   font-size: 14px;
-  color: #555;
-  margin-bottom: 10px;
+  transition: all 0.3s ease;
 }
 
-.footer-links span {
-  padding: 0 5px;
-  cursor: pointer;
+.luxe-social-btn:hover {
+  background: var(--primary-gold);
+  border-color: var(--primary-gold);
+  transform: translateY(-2px);
 }
 
-.copyright, .company-name {
-  font-size: 12px;
-  color: #777;
-  margin: 5px 0;
-}
-
-.address {
-  text-align: right;
+.luxe-footer-phone {
+  font-family: 'Outfit', sans-serif;
   font-size: 13px;
-  color: #444;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.address h3 {
-  font-size: 14px;
-  margin-bottom: 5px;
+.luxe-footer-phone:hover {
+  color: var(--bright-gold);
 }
 
-/* மொபைல் வியூ */
-@media (max-width: 768px) {
-  .footer-content {
+.luxe-footer-bottom-strip {
+  max-width: 1400px;
+  margin: 30px auto 0 auto;
+  padding: 16px 30px 0 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: center;
+  font-size: 11.5px;
+  color: #666677;
+}
+
+@media (max-width: 992px) {
+  .luxe-footer-container {
     flex-direction: column;
-    text-align: center;
-  }
-  .address {
+    align-items: center;
     text-align: center;
   }
 }

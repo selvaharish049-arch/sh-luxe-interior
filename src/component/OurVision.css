@@ -1,0 +1,102 @@
+/* Luxury Dark About / Brand Section matching reference */
+.luxe-about-wrapper {
+  width: 100%;
+  background: #0a0a0c;
+  padding: 60px 0 80px 0;
+}
+
+.luxe-about-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.luxe-about-text-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.luxe-about-eyebrow {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--primary-gold, #c5a059);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.luxe-about-title {
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0 0 20px 0;
+  letter-spacing: 0.5px;
+}
+
+.luxe-about-desc {
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  color: #a0a0aa;
+  line-height: 1.7;
+  margin: 0 0 32px 0;
+  letter-spacing: 0.3px;
+}
+
+.luxe-about-img-col {
+  position: relative;
+  width: 100%;
+}
+
+.luxe-about-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+}
+
+.luxe-about-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.8) contrast(1.1);
+  transition: transform 0.8s ease;
+}
+
+.luxe-about-img-wrapper:hover .luxe-about-img {
+  transform: scale(1.05);
+}
+
+.luxe-about-img-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(10, 10, 12, 0.4) 0%, transparent 100%);
+}
+
+@media (max-width: 992px) {
+  .luxe-about-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .luxe-about-title {
+    font-size: 32px;
+  }
+  .luxe-about-img-wrapper {
+    height: 300px;
+  }
+}

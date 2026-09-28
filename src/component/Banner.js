@@ -1,94 +1,149 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Banner.css';
 
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Autoplay, Pagination, EffectFade } from 'swiper/modules'; 
+import slide1 from '../assets/collection_banner_room.jpg';
+import slide2 from '../assets/portfolio_penthouse.jpg';
+import slide3 from '../assets/portfolio_townhouse.jpg';
 
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import 'swiper/css/effect-fade';
+import cardSofa from '../assets/collection_sofa.jpg';
+import cardKitchen from '../assets/portfolio_apartment.jpg';
+import cardBedroom from '../assets/portfolio_townhouse.jpg';
 
-import slide1 from '../assets/collection_banner_room.jpg'; 
-import slide2 from '../assets/portfolio_penthouse.jpg'; 
-import slide3 from '../assets/portfolio_townhouse.jpg'; 
+const bannerSlides = [
+  {
+    eyebrow: 'EXCLUSIVE LUXURY INTERIORS',
+    title: 'SH LUXE INTERIORS',
+    desc: 'Handcrafted bespoke furniture and luxury architectural space planning for extraordinary living.',
+    buttonText: 'EXPLORE COLLECTIONS →',
+    img: slide1,
+    path: '/homedecor'
+  },
+  {
+    eyebrow: 'GERMAN ENGINEERING & CRAFTSMANSHIP',
+    title: 'MODULAR KITCHENS & SUITES',
+    desc: 'Precision crafted kitchen architecture and premium storage solutions made for modern homes.',
+    buttonText: 'VIEW KITCHENS →',
+    img: slide2,
+    path: '/product/explore-dining'
+  },
+  {
+    eyebrow: 'TAILORED ARCHITECTURE & WOODWORK',
+    title: 'ELEGANT LIVING SPACES',
+    desc: 'Transforming residences with royal craftsmanship and personalized luxury interior decor.',
+    buttonText: 'BOOK CONSULTATION →',
+    img: slide3,
+    path: '/help'
+  }
+];
 
-const bannerSlidesData = {
-  en: [
-    { img: slide1, title: 'Elevated Living Spaces, Timeless Design', desc: 'Customized premium home interiors made for modern living.' },
-    { img: slide2, title: 'Curated Luxury, Personalized Comfort', desc: 'Handcrafted furniture and designer woodwork to elevate your home aesthetics.' },
-    { img: slide3, title: 'Inspiring Layouts, Tailored Spaces', desc: 'Innovative space planning and bespoke architectural interior solutions.' }
-  ],
-  hi: [
-    { img: slide1, title: 'शानदार लग्जरी इंटीरियर और कस्टम डिजाइन', desc: 'आधुनिक जीवन शैली के लिए अनुकूलित प्रीमियम होम इंटीरियर्स।' },
-    { img: slide2, title: 'प्रीमियम होम फर्नीचर और हस्तशिल्प लकड़ी का काम', desc: 'घर की खूबसूरती बढ़ाने के लिए हाथ से बने फर्नीचर।' },
-    { img: slide3, title: 'जर्मन मॉड्यूलर किचन और लग्जरी वॉर्डरोब संग्रह', desc: 'अभिनव स्थान योजना और कस्टम इंटीरियर समाधान।' }
-  ],
-  ta: [
-    { img: slide1, title: 'பிரமிக்க வைக்கும் லக்சுரி இன்டீரியர் & டிசைன்கள்', desc: 'நவீன வாழ்க்கைக்கு ஏற்ற தனிப்பயனாக்கப்பட்ட ஹோம் இன்டீரியர்.' },
-    { img: slide2, title: 'பிரீமியம் ஹோம் பர்னிச்சர் & மர வேலைப்பாடுகள்', desc: 'வீட்டின் அழகை அதிகரிக்கும் கைவினை பர்னிச்சர்கள்.' },
-    { img: slide3, title: 'ஜெர்மன் மாடுலார் கிச்சன் & வார்ட்ரோப் கலெக்ஷன்', desc: 'சிறந்த வடிவமைப்பு மற்றும் இன்டீரியர் தீர்வுகள்.' }
-  ],
-  ml: [
-    { img: slide1, title: 'മനോഹരമായ ലക്ഷ്വറി ഇന്റീരിയറുകൾ', desc: 'ആധുനിക ജീവിതത്തിനായി നിർമ്മിച്ച പ്രീമിയം ഹോം ഇന്റീരിയറുകൾ.' },
-    { img: slide2, title: 'ഹാൻഡ്ക്രാഫ്റ്റഡ് ഫർണിച്ചർ & തടി പണികൾ', desc: 'നിങ്ങളുടെ വീടിന്റെ ഭംഗി വർദ്ധിപ്പിക്കുന്നതിനുള്ള ഫർണിച്ചറുകൾ.' },
-    { img: slide3, title: 'മോഡുലാർ അടുക്കള & ലക്ഷ്വറി അലമാരകൾ', desc: 'ആധുനിക ഡിസൈനുകളും മികച്ച ഇന്റീരിയർ സേവനങ്ങളും.' }
-  ],
-  te: [
-    { img: slide1, title: 'అద్భుతమైన లగ్జరీ ఇంటీరియర్స్', desc: 'ఆధునిక జీవనశైలికి తగిన ప్రీమియం హోమ్ ఇంటీరియర్స్.' },
-    { img: slide2, title: 'చేతితో తయారు చేసిన ఫర్నిచర్ & వుడ్ వర్క్', desc: 'మీ ఇంటి అందాన్ని పెంచే ప్రత్యేక డిజైన్లు.' },
-    { img: slide3, title: 'మాడ్యులర్ కిచెన్ & లగ్జరీ వార్డ్‌రోబ్స్', desc: 'విశిష్టమైన స్పేస్ ప్లానింగ్ మరియు ఇంటీరియర్ సొల్యూషన్స్.' }
-  ],
-  kn: [
-    { img: slide1, title: 'ಅದ್ಭುತ ಲಕ್ಷರಿ ಇಂಟೀರಿಯರ್ಸ್', desc: 'ಆಧುನಿಕ ಜೀವನಶೈಲಿಗೆ ಸೂಕ್ತವಾದ ಪ್ರೀಮಿಯಂ ಹೋಮ್ ಇಂಟೀರಿಯರ್ಸ್.' },
-    { img: slide2, title: 'ಕರಕುಶಲ ಫರ್ನಿಚರ್ & ಮರದ ಕೆಲಸಗಳು', desc: 'ನಿಮ್ಮ ಮನೆಯ ಸೌಂದರ್ಯವನ್ನು ಹೆಚ್ಚಿಸುವ ವಿನ್ಯಾಸಗಳು.' },
-    { img: slide3, title: 'ಮಾಡ್ಯುಲರ್ ಕಿಚನ್ & ಲಕ್ಷರಿ ವಾರ್ಡ್‌ರೋಬ್‌ಗಳು', desc: 'ಅತ್ಯುತ್ತಮ ಸ್ಪೇಸ್ ಪ್ಲಾನಿಂಗ್ ಮತ್ತು ಇಂಟೀರಿಯರ್ ಪರಿಹಾರಗಳು.' }
-  ]
-};
+const quickCards = [
+  {
+    id: 1,
+    title: 'MODERN SOFAS & SEATING',
+    subtitle: 'EXPLORE',
+    img: cardSofa,
+    path: '/product/explore-sofa'
+  },
+  {
+    id: 2,
+    title: 'GERMAN MODULAR KITCHENS',
+    subtitle: 'EXPLORE',
+    img: cardKitchen,
+    path: '/product/explore-dining'
+  },
+  {
+    id: 3,
+    title: 'BESPOKE BEDROOM SUITES',
+    subtitle: 'EXPLORE',
+    img: cardBedroom,
+    path: '/product/explore-wardrobe'
+  }
+];
 
 const Banner = () => {
-  const [currentLang, setCurrentLang] = useState(localStorage.getItem('luxe_lang') || 'en');
+  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const handleLangChange = () => {
-      setCurrentLang(localStorage.getItem('luxe_lang') || 'en');
-    };
-    window.addEventListener('languageChange', handleLangChange);
-    return () => window.removeEventListener('languageChange', handleLangChange);
+    const timer = setInterval(() => {
+      setCurrentSlideIndex((prev) => (prev + 1) % bannerSlides.length);
+    }, 6000);
+    return () => clearInterval(timer);
   }, []);
 
-  const slides = bannerSlidesData[currentLang] || bannerSlidesData.en;
+  const slide = bannerSlides[currentSlideIndex];
+
+  const handlePrev = () => {
+    setCurrentSlideIndex((prev) => (prev === 0 ? bannerSlides.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentSlideIndex((prev) => (prev + 1) % bannerSlides.length);
+  };
 
   return (
-    <div className="banner-slider-container">
-      <Swiper
-        modules={[Navigation, Autoplay, Pagination, EffectFade]}
-        effect={'fade'}
-        navigation={true} 
-        pagination={{ clickable: true }}
-        autoplay={{ 
-          delay: 5000,
-          disableOnInteraction: false,   
-          pauseOnMouseEnter: true       
-        }}
-        loop={true}                     
-        speed={1000}                     
-        className="bannerSwiper"
-      >
-        {slides.map((slide, index) => (
-          <SwiperSlide key={index}>
-            <div className="banner-slide-wrapper">
-              <img src={slide.img} alt={`Banner Slide ${index + 1}`} className="banner-slide-image" />
-              <div className="banner-slide-overlay">
-                <div className="banner-slide-content">
-                  <h1 className="banner-slide-title">{slide.title}</h1>
-                  <button className="banner-consultation-btn">LUXE INTERIOR</button>
+    <div className="luxe-hero-wrapper">
+      {/* 1. HERO SLIDER SECTION MATCHING TOP REFERENCE */}
+      <div className="luxe-hero-container">
+        <div className="luxe-hero-bg-image-wrapper">
+          <img 
+            src={slide.img} 
+            alt={slide.title} 
+            className="luxe-hero-bg-img"
+          />
+          <div className="luxe-hero-gradient-overlay"></div>
+        </div>
+
+        <div className="luxe-hero-content">
+          <span className="luxe-hero-eyebrow">{slide.eyebrow}</span>
+          <h1 className="luxe-hero-title">{slide.title}</h1>
+          <p className="luxe-hero-desc">{slide.desc}</p>
+          
+          <button 
+            className="luxe-gold-btn luxe-hero-cta"
+            onClick={() => navigate(slide.path)}
+          >
+            {slide.buttonText}
+          </button>
+        </div>
+
+        {/* SLIDE COUNTER & NAVIGATION ARROWS AT BOTTOM RIGHT */}
+        <div className="luxe-hero-controls">
+          <span className="luxe-hero-counter">
+            0{currentSlideIndex + 1} / 0{bannerSlides.length}
+          </span>
+          <div className="luxe-hero-arrows">
+            <button className="luxe-arrow-btn" onClick={handlePrev} title="Previous Slide">«</button>
+            <button className="luxe-arrow-btn" onClick={handleNext} title="Next Slide">»</button>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. THREE QUICK PREVIEW SHOWCASE CARDS STRIP MATCHING REFERENCE MIDDLE ROW */}
+      <div className="luxe-quick-cards-wrapper">
+        <div className="luxe-quick-cards-grid">
+          {quickCards.map((card) => (
+            <div 
+              key={card.id} 
+              className="luxe-quick-card"
+              onClick={() => navigate(card.path)}
+            >
+              <div className="luxe-quick-card-img-wrapper">
+                <img src={card.img} alt={card.title} className="luxe-quick-card-img" />
+                <div className="luxe-quick-card-overlay"></div>
+              </div>
+              <div className="luxe-quick-card-info">
+                <h4 className="luxe-quick-card-title">{card.title}</h4>
+                <div className="luxe-quick-card-action">
+                  <span>{card.subtitle}</span>
+                  <span className="luxe-gold-arrow-icon">→</span>
                 </div>
               </div>
             </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };
