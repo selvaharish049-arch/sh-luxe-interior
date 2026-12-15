@@ -35,6 +35,18 @@ const ProductModal = ({ product, onClose, addToCart, isLoggedIn, userRole, trigg
 
   // Lightbox Modal state for expanded view
   const [showLightbox, setShowLightbox] = useState(false);
+  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
+  const [isImageZoomed, setIsImageZoomed] = useState(false);
+  const [lightboxZoomed, setLightboxZoomed] = useState(false);
+
+  const handleImageZoomMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    setZoomOrigin({ x, y });
+    setIsImageZoomed(true);
+  };
 
   // Book a Consultation Modal State
   const [showConsultModal, setShowConsultModal] = useState(false);
@@ -300,12 +312,32 @@ Please contact me to schedule our consultation. Thank you!`;
               ))}
             </div>
             <div 
-              className="amazon-main-image-box" 
+              className={`amazon-main-image-box ${isImageZoomed ? 'is-zoomed' : ''}`}
+              onMouseMove={handleImageZoomMove}
+              onMouseLeave={() => {
+                setIsImageZoomed(false);
+                setZoomOrigin({ x: 50, y: 50 });
+              }}
               onClick={() => setShowLightbox(true)}
-              style={{ cursor: 'pointer' }}
+              style={{ cursor: 'zoom-in' }}
             >
-              <img src={productImages[activeImgIndex]} alt={product.name} className="amazon-main-img" />
-              <span className="amazon-zoom-hover-tag">🔍 Touch to expand view</span>
+              <div className="amazon-main-img-viewport">
+                <img
+                  key={activeImgIndex}
+                  src={productImages[activeImgIndex]}
+                  alt={product.name}
+                  className="amazon-main-img"
+                  style={
+                    isImageZoomed
+                      ? {
+                          transform: 'scale(1.65)',
+                          transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                        }
+                      : undefined
+                  }
+                />
+              </div>
+              <span className="amazon-zoom-hover-tag">🔍 Hover to inspect detail • Click to expand gallery</span>
             </div>
           </div>
 
@@ -842,14 +874,21 @@ Please contact me to schedule our consultation. Thank you!`;
 
               {/* Display Active Image */}
               <img 
+                key={activeImgIndex}
                 src={productImages[activeImgIndex]} 
                 alt={`${product.name} View ${activeImgIndex + 1}`} 
+                onClick={() => setLightboxZoomed((prev) => !prev)}
+                className={`lightbox-active-img ${lightboxZoomed ? 'is-zoomed' : ''}`}
                 style={{
                   maxWidth: '100%',
                   maxHeight: '68vh',
                   objectFit: 'contain',
-                  borderRadius: '12px'
+                  borderRadius: '12px',
+                  cursor: lightboxZoomed ? 'zoom-out' : 'zoom-in',
+                  transform: lightboxZoomed ? 'scale(1.45)' : 'scale(1)',
+                  transition: 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
                 }} 
+                title={lightboxZoomed ? 'Click to reset zoom' : 'Click to zoom'}
               />
 
               {/* Next Button */}

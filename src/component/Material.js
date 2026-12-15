@@ -1,4 +1,5 @@
 import React from 'react';
+import { handleCardTiltMove, handleCardTiltLeave } from '../utils/luxury3D';
 import './Material.css';
 
 const materials = [
@@ -30,7 +31,12 @@ const Material = () => {
       <h2 className="material-heading">Check out Various Furniture Materials Available</h2>
       <div className="material-container">
         {materials.map((item, index) => (
-          <div key={index} className="material-card">
+          <div
+            key={index}
+            className="material-card luxury-3d-tilt"
+            onMouseMove={handleCardTiltMove}
+            onMouseLeave={handleCardTiltLeave}
+          >
             <h3>{index + 1}. {item.title}</h3>
             <p>{item.desc}</p>
           </div>

@@ -11,6 +11,7 @@ import {
   isProductInCategory,
   sanitizeImage
 } from '../data/productsData';
+import { handleCardTiltMove, handleCardTiltLeave } from '../utils/luxury3D';
 import './HomeDecor.css';
 
 import img1 from '../assets/d1.jpg';
@@ -260,8 +261,10 @@ const HomeDecor = () => {
               {filteredItems.map((item, index) => (
                 <div 
                   key={index}
-                  className="decor-project-card decor-grid-card"
+                  className="decor-project-card decor-grid-card luxury-3d-tilt"
                   onClick={() => navigate(item.path)}
+                  onMouseMove={handleCardTiltMove}
+                  onMouseLeave={handleCardTiltLeave}
                 >
                   <div className="decor-card-image-box">
                     <img src={item.img} alt={item.title || 'Product'} />
@@ -338,8 +341,10 @@ const HomeDecor = () => {
               {sliderItems.map((item, index) => (
                 <div 
                   key={index}
-                  className="decor-project-card"
+                  className="decor-project-card luxury-3d-tilt"
                   onClick={() => navigate(item.path)}
+                  onMouseMove={handleCardTiltMove}
+                  onMouseLeave={handleCardTiltLeave}
                 >
                   <div className="decor-card-image-box">
                     <img src={item.img} alt={item.title || 'Product'} />

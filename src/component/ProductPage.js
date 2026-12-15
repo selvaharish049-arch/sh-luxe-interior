@@ -11,6 +11,7 @@ import ProductModal from './ProductModal';
 import BannerImage from './BannerImage';
 import CollectionSplit from './CollectionSplit';
 import { getPriceDetails, renderStars } from '../utils/priceHelper';
+import { handleCardTiltMove, handleCardTiltLeave } from '../utils/luxury3D';
 import './ProductPage.css';
 
 const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
@@ -200,8 +201,10 @@ const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
             {displayProducts.map((item) => (
               <div 
                 key={item.id} 
-                className="product-item" 
-                onClick={() => setSelectedProduct(item)} 
+                className="product-item luxury-3d-tilt" 
+                onClick={() => setSelectedProduct(item)}
+                onMouseMove={handleCardTiltMove}
+                onMouseLeave={handleCardTiltLeave}
                 style={{ cursor: 'pointer', position: 'relative' }}
               >
                 {/* Admin delete button */}
@@ -353,7 +356,14 @@ const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
           ) : (
             <div className="product-grid">
               {searchResults.map((item) => (
-                <div key={item.id} className="product-item" onClick={() => setSelectedProduct(item)} style={{ cursor: 'pointer', position: 'relative' }}>
+                <div
+                  key={item.id}
+                  className="product-item luxury-3d-tilt"
+                  onClick={() => setSelectedProduct(item)}
+                  onMouseMove={handleCardTiltMove}
+                  onMouseLeave={handleCardTiltLeave}
+                  style={{ cursor: 'pointer', position: 'relative' }}
+                >
                   
                   {isLoggedIn && userRole === 'admin' && (
                     <button 

@@ -46,10 +46,11 @@
 }
 
 .help-hero-subtitle {
-  font-size: 16px;
+  font-family: var(--font-sub, var(--font-sans));
+  font-size: 20px;
   color: var(--charcoal);
   margin: 0 0 35px 0;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 /* Search Wrapper */

@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import LuxuryCanvas3D from './LuxuryCanvas3D';
 import './Banner.css';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -47,48 +49,93 @@ const bannerSlidesData = {
 };
 
 const Banner = () => {
+  const navigate = useNavigate();
   const [currentLang, setCurrentLang] = useState(localStorage.getItem('luxe_lang') || 'en');
+  const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
     const handleLangChange = () => {
       setCurrentLang(localStorage.getItem('luxe_lang') || 'en');
     };
     window.addEventListener('languageChange', handleLangChange);
-    return () => window.removeEventListener('languageChange', handleLangChange);
+
+    const handleScroll = () => {
+      setScrollY(Math.min(window.scrollY || 0, 420));
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('languageChange', handleLangChange);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   const slides = bannerSlidesData[currentLang] || bannerSlidesData.en;
 
+  const scrollToWorkshop = () => {
+    const el = document.getElementById('workshop-tools');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate('/homedecor');
+    }
+  };
+
   return (
     <div className="banner-slider-container">
-      <Swiper
-        modules={[Navigation, Autoplay, Pagination, EffectFade]}
-        effect={'fade'}
-        navigation={true} 
-        pagination={{ clickable: true }}
-        autoplay={{ 
-          delay: 5000,
-          disableOnInteraction: false,   
-          pauseOnMouseEnter: true       
-        }}
-        loop={true}                     
-        speed={1000}                     
-        className="bannerSwiper"
-      >
-        {slides.map((slide, index) => (
-          <SwiperSlide key={index}>
-            <div className="banner-slide-wrapper">
-              <img src={slide.img} alt={`Banner Slide ${index + 1}`} className="banner-slide-image" />
-              <div className="banner-slide-overlay">
-                <div className="banner-slide-content">
-                  <h1 className="banner-slide-title">{slide.title}</h1>
-                  <button className="banner-consultation-btn">LUXE INTERIOR</button>
+      <div className="banner-3d-frame">
+        <LuxuryCanvas3D className="banner-three-overlay" intensity={0.95} />
+        <Swiper
+          modules={[Navigation, Autoplay, Pagination, EffectFade]}
+          effect={'fade'}
+          navigation={true} 
+          pagination={{ clickable: true }}
+          autoplay={{ 
+            delay: 5200,
+            disableOnInteraction: false,   
+            pauseOnMouseEnter: true       
+          }}
+          loop={true}                     
+          speed={1100}                     
+          className="bannerSwiper"
+        >
+          {slides.map((slide, index) => (
+            <SwiperSlide key={index}>
+              <div className="banner-slide-wrapper">
+                <img
+                  src={slide.img}
+                  alt={`Banner Slide ${index + 1}`}
+                  className="banner-slide-image"
+                  style={{ transform: `translateY(${scrollY * 0.14}px) scale(1.06)` }}
+                />
+                <div className="banner-slide-overlay">
+                  <div className="banner-slide-content">
+                    <span className="banner-eyebrow-pill">LUXE INTERIOR · BESPOKE 3D ARCHITECTURE</span>
+                    <h1 className="banner-slide-title">{slide.title}</h1>
+                    <p className="banner-slide-desc">{slide.desc}</p>
+                    <div className="banner-cta-row">
+                      <button
+                        type="button"
+                        className="banner-consultation-btn"
+                        onClick={() => navigate('/homedecor')}
+                      >
+                        LUXE INTERIOR · EXPLORE COLLECTIONS →
+                      </button>
+                      <button
+                        type="button"
+                        className="banner-secondary-btn"
+                        onClick={scrollToWorkshop}
+                      >
+                        ▶ Watch Workshop Tools
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
     </div>
   );
 };

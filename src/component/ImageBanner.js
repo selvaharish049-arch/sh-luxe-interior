@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './ImageBanner.css';
 
 // Default banner background images from assets
@@ -94,6 +94,39 @@ const ImageBanner = ({
     btnLabel = btnLabel || 'Shop all';
   }
 
+  const containerRef = useRef(null);
+  const [parallaxY, setParallaxY] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    let rafId = null;
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        if (containerRef.current) {
+          const rect = containerRef.current.getBoundingClientRect();
+          const viewportCenter = window.innerHeight / 2;
+          const bannerCenter = rect.top + rect.height / 2;
+          const offset = Math.max(-28, Math.min(28, (viewportCenter - bannerCenter) * 0.05));
+          setParallaxY(offset);
+        }
+        rafId = null;
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   const handleBtnClick = () => {
     if (onButtonClick) {
       onButtonClick();
@@ -106,8 +139,16 @@ const ImageBanner = ({
   };
 
   return (
-    <div className={`img-banner-container img-banner-type-${type} img-banner-align-${align} ${className}`}>
-      <img src={bannerImg} alt={mainTitle || 'Banner'} className="img-banner-bg" />
+    <div
+      ref={containerRef}
+      className={`img-banner-container img-banner-type-${type} img-banner-align-${align} ${className}`}
+    >
+      <img
+        src={bannerImg}
+        alt={mainTitle || 'Banner'}
+        className="img-banner-bg"
+        style={{ transform: `translate3d(0, ${parallaxY}px, 0) scale(1.09)` }}
+      />
       <div className="img-banner-overlay">
         <div className="img-banner-content">
           {tagText && <span className="img-banner-tag">{tagText}</span>}

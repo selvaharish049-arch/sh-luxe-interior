@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 
 // காம்பனென்ட்கள் (உங்கள் ஃபோல்டர் அமைப்பிற்கு ஏற்ப இம்போர்ட் செய்யவும்)
 import Navbar from './component/Navbar';
@@ -23,6 +23,35 @@ import HomeDecor from './component/HomeDecor';
 import TrackOrder from './component/TrackOrder';
 import HelpCenter from './component/HelpCenter';
 import FloatingContactWidget from './component/FloatingContactWidget';
+
+const AnimatedRoutes = ({ isLoggedIn, userRole, addToCart, setShowLogin }) => {
+  const location = useLocation();
+  return (
+    <div key={location.pathname} className="page-transition-stage">
+      <Routes location={location}>
+        <Route path="/home" element={<Home addToCart={addToCart} isLoggedIn={isLoggedIn} userRole={userRole} />} />
+        <Route index path="/" element={<Home addToCart={addToCart} isLoggedIn={isLoggedIn} userRole={userRole} />} />
+        <Route path="/modularkitchen" element={<ModularKitchen isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
+        <Route path="/bedroomcupboard" element={<BedroomCupboard isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
+        <Route path="/wardrobes" element={<Wardrobes isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
+        <Route path="/tvunit" element={<TVUnit isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
+        <Route path="/poojacupboard" element={<PoojaCupboard isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
+        <Route path="/showcase" element={<Showcase isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
+        <Route path="/woodendoors" element={<WoodenDoors isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
+        <Route path="/furniture" element={<Furniture isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
+        <Route path="/woodenwork" element={<WoodenWork isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
+        <Route path="/homedecor" element={<HomeDecor isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
+        <Route path="/craftsmanship" element={<HomeDecor isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
+        <Route path="/track" element={<TrackOrder triggerLogin={() => setShowLogin(true)} />} />
+        <Route path="/help" element={<HelpCenter />} />
+        <Route path="/success" element={<Success />} />
+        <Route path="/checkout" element={<CheckOut />} />
+        <Route path="/admin" element={<AdminPanel isLoggedIn={isLoggedIn} userRole={userRole} />} />
+        <Route path="/product/:name" element={<ProductPage isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
+      </Routes>
+    </div>
+  );
+};
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -95,27 +124,7 @@ function App() {
           />
         )}
 
-        <Routes>
-          <Route path="/home" element={<Home addToCart={addToCart} isLoggedIn={isLoggedIn} userRole={userRole} />} />
-          <Route index path="/" element={<Home addToCart={addToCart} isLoggedIn={isLoggedIn} userRole={userRole} />} />
-          <Route path="/modularkitchen" element={<ModularKitchen isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
-          <Route path="/bedroomcupboard" element={<BedroomCupboard isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
-          <Route path="/wardrobes" element={<Wardrobes isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
-          <Route path="/tvunit" element={<TVUnit isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
-          <Route path="/poojacupboard" element={<PoojaCupboard isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
-          <Route path="/showcase" element={<Showcase isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
-          <Route path="/woodendoors" element={<WoodenDoors isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
-          <Route path="/furniture" element={<Furniture isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
-          <Route path="/woodenwork" element={<WoodenWork isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
-          <Route path="/homedecor" element={<HomeDecor isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
-          <Route path="/craftsmanship" element={<HomeDecor isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
-          <Route path="/track" element={<TrackOrder triggerLogin={() => setShowLogin(true)} />} />
-          <Route path="/help" element={<HelpCenter />} />
-          <Route path="/success" element={<Success />} />
-          <Route path="/checkout" element={<CheckOut />} />
-          <Route path="/admin" element={<AdminPanel isLoggedIn={isLoggedIn} userRole={userRole} />} />
-          <Route path="/product/:name" element={<ProductPage isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} triggerLogin={() => setShowLogin(true)} />} />
-        </Routes>
+        <AnimatedRoutes isLoggedIn={isLoggedIn} userRole={userRole} addToCart={addToCart} setShowLogin={setShowLogin} />
 
         {/* Right Corner Floating Contact Action Widget */}
         <FloatingContactWidget />

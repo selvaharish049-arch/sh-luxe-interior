@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { handleCardTiltMove, handleCardTiltLeave } from '../utils/luxury3D';
 import './HelpCenter.css';
 
 const helpTopics = [
@@ -153,8 +154,10 @@ const HelpCenter = () => {
               {filteredTopics.map((topic) => (
                 <div 
                   key={topic.id} 
-                  className={`topic-card ${activeTopic?.id === topic.id ? 'active' : ''}`}
+                  className={`topic-card luxury-3d-tilt ${activeTopic?.id === topic.id ? 'active' : ''}`}
                   onClick={() => setActiveTopic(activeTopic?.id === topic.id ? null : topic)}
+                  onMouseMove={handleCardTiltMove}
+                  onMouseLeave={handleCardTiltLeave}
                 >
                   <div className="topic-card-header">
                     <span className="topic-icon">{topic.icon}</span>

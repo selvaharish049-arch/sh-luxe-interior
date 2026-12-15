@@ -4,6 +4,7 @@ import BannerImage from './BannerImage';
 import CollectionSplit from './CollectionSplit';
 import ProductModal from './ProductModal';
 import { getPriceDetails, renderStars } from '../utils/priceHelper';
+import { handleCardTiltMove, handleCardTiltLeave } from '../utils/luxury3D';
 import './CategoryLayout.css'; // Reuse existing product grid & card styles
 
 const CategoryLayout = ({ category, isLoggedIn, userRole, addToCart, triggerLogin }) => {
@@ -93,8 +94,10 @@ const CategoryLayout = ({ category, isLoggedIn, userRole, addToCart, triggerLogi
             {products.map((item) => (
               <div 
                 key={item.id} 
-                className="product-item" 
-                onClick={() => setSelectedProduct(item)} 
+                className="product-item luxury-3d-tilt" 
+                onClick={() => setSelectedProduct(item)}
+                onMouseMove={handleCardTiltMove}
+                onMouseLeave={handleCardTiltLeave}
                 style={{ cursor: 'pointer', position: 'relative' }}
               >
                 {isLoggedIn && userRole === 'admin' && (

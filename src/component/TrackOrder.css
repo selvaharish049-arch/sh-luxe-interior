@@ -24,9 +24,10 @@
 }
 
 .track-main-subtitle {
-  font-size: 14.5px;
+  font-family: var(--font-sub, var(--font-sans));
+  font-size: 18px;
   color: var(--muted-grey);
-  line-height: 1.6;
+  line-height: 1.55;
   margin: 0;
 }
 
@@ -47,8 +48,14 @@
   background: var(--ivory);
   border-radius: 16px;
   padding: 36px 32px;
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 18px 40px rgba(52, 54, 48, 0.12);
   border: 1px solid var(--sage-border);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.track-form-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px rgba(116, 59, 70, 0.14);
 }
 
 .track-field-group {

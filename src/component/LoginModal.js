@@ -54,6 +54,11 @@ const LoginModal = ({ onClose, setIsLoggedIn, setUserRole, setCurrentUser }) => 
       const cleanPassword = formData.password.trim();
       const cleanName = formData.name.trim() || 'Luxe Customer';
 
+      if (cleanPassword.length < 8) {
+        alert("Password must be at least 8 characters/digits!");
+        return;
+      }
+
       // Save / Update to localStorage so customer can always sign in smoothly
       let customers = [];
       try {
@@ -129,6 +134,11 @@ const LoginModal = ({ onClose, setIsLoggedIn, setUserRole, setCurrentUser }) => 
         }
       } else {
         // STRICT CUSTOMER LOGIN ONLY ON CUSTOMER TAB
+        if (inputPass.length < 8) {
+          alert("Password must be at least 8 characters/digits!");
+          return;
+        }
+
         let customers = [];
         try {
           const existing = localStorage.getItem('luxe_customers');
@@ -138,18 +148,82 @@ const LoginModal = ({ onClose, setIsLoggedIn, setUserRole, setCurrentUser }) => 
         } catch (err) {
           customers = [];
         }
-        
-        let foundCustomer = customers.find(c => {
+
+        // Check if user exists locally (by email, name, or phone)
+        const existingLocalUser = customers.find(c => {
           const emailMatch = c.email && c.email.trim().toLowerCase() === inputUser;
           const nameMatch = c.name && c.name.trim().toLowerCase() === inputUser;
           const phoneMatch = c.phone && c.phone.trim() === inputUser;
-          const passMatch = c.password && (c.password.trim() === inputPass || c.password === formData.password);
-          return (emailMatch || nameMatch || phoneMatch) && passMatch;
+          return emailMatch || nameMatch || phoneMatch;
         });
+
+        let foundCustomer = null;
+        if (existingLocalUser) {
+          const passMatch = existingLocalUser.password && (existingLocalUser.password.trim() === inputPass || existingLocalUser.password === formData.password);
+          if (passMatch) {
+            foundCustomer = existingLocalUser;
+          } else {
+            alert("Incorrect password for this account! Please check your 8+ character password.");
+            return;
+          }
+        }
 
         // Fallback check for default customer test account
         if (!foundCustomer && (inputUser === 'customer@luxe.com' || inputUser === 'default customer') && inputPass === 'customer123') {
           foundCustomer = { name: 'Default Customer', email: 'customer@luxe.com' };
+        }
+
+        // Check backend server for cross-device registered accounts
+        if (!foundCustomer) {
+          try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3000);
+            const res = await fetch(`${API_BASE_URL}/api/login`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: inputUser, password: inputPass }),
+              signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.user) {
+                foundCustomer = { name: data.user.username || data.user.name || inputUser.split('@')[0], email: data.user.email || inputUser };
+              }
+            } else if (res.status === 401) {
+              alert("Incorrect password for this email! Please check your password.");
+              return;
+            }
+          } catch (err) {}
+        }
+
+        // Allow Sign-In with any valid email + 8+ character password (auto-register & sync)
+        const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inputUser);
+        if (!foundCustomer && isValidEmail) {
+          const rawPrefix = inputUser.split('@')[0].replace(/[._-]+/g, ' ').trim();
+          const derivedName = rawPrefix
+            ? rawPrefix.replace(/\b\w/g, ch => ch.toUpperCase())
+            : 'Luxe Customer';
+
+          const newCustomer = {
+            name: derivedName,
+            email: inputUser,
+            password: inputPass,
+            gender: 'Other'
+          };
+
+          customers.push(newCustomer);
+          try {
+            localStorage.setItem('luxe_customers', JSON.stringify(customers));
+          } catch (e) {}
+
+          fetch(`${API_BASE_URL}/api/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: derivedName, email: inputUser, password: inputPass })
+          }).catch(() => {});
+
+          foundCustomer = newCustomer;
         }
         
         if (foundCustomer) {
@@ -159,11 +233,11 @@ const LoginModal = ({ onClose, setIsLoggedIn, setUserRole, setCurrentUser }) => 
           const customerPayload = JSON.stringify({ name: foundCustomer.name, email: foundCustomer.email, role: 'customer' });
           sessionStorage.setItem('luxe_user', customerPayload);
           localStorage.setItem('luxe_user', customerPayload);
-          alert(`Logged in successfully! Welcome back, ${foundCustomer.name}.`);
+          alert(`Logged in successfully! Welcome, ${foundCustomer.name}.`);
           if (typeof onClose === 'function') onClose();
           navigate('/');
         } else {
-          alert("Invalid customer credentials! Please register a new account or check your email and password.");
+          alert("Please enter a valid email address and an 8+ character/digit password to sign in.");
           return;
         }
       }
@@ -258,7 +332,8 @@ const LoginModal = ({ onClose, setIsLoggedIn, setUserRole, setCurrentUser }) => 
             <input 
               name="luxe_security_key" 
               type="text" 
-              placeholder="At least 6 characters" 
+              placeholder={activeTab === 'admin' ? "Enter Admin Password" : "At least 8 characters / digits"} 
+              minLength={activeTab === 'customer' ? 8 : undefined}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })} 
               required 
               value={formData.password} 
@@ -282,7 +357,8 @@ const LoginModal = ({ onClose, setIsLoggedIn, setUserRole, setCurrentUser }) => 
                 <input 
                   name="luxe_security_confirm_key" 
                   type="text" 
-                  placeholder="Confirm password" 
+                  placeholder="Confirm 8+ character password" 
+                  minLength={8}
                   onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })} 
                   required 
                   value={formData.confirmPassword} 

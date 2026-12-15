@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { handleCardTiltMove, handleCardTiltLeave } from '../utils/luxury3D';
 import './Portfolio.css';
 
 // Default 3 portfolio images
@@ -70,7 +71,12 @@ const Portfolio = ({ isLoggedIn, userRole }) => {
       {/* Grid container for 3 portfolio image cards */}
       <div className="portfolio-container">
         {projects.map((project, index) => (
-          <div key={project.id || index} className="portfolio-box">
+          <div
+            key={project.id || index}
+            className="portfolio-box luxury-3d-tilt"
+            onMouseMove={handleCardTiltMove}
+            onMouseLeave={handleCardTiltLeave}
+          >
             <div 
               className="portfolio-image-wrapper"
               onClick={() => setPreviewImg(project)}

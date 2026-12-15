@@ -10,9 +10,10 @@
   border: 1px solid var(--sage-border);
   padding: 32px;
   border-radius: 16px;
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 18px 42px rgba(52, 54, 48, 0.14);
   width: 100%;
   max-width: 520px;
+  animation: pageStageFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .checkout-box h2 {
@@ -22,8 +23,9 @@
 }
 
 .checkout-box .sub-text {
+  font-family: var(--font-sub, var(--font-sans));
   color: var(--muted-grey);
-  font-size: 13.5px;
+  font-size: 17px;
   margin-bottom: 16px;
 }
 

@@ -22,8 +22,9 @@
 }
 
 .order-mgmt-header p {
+  font-family: var(--font-sub, var(--font-sans));
   color: var(--muted-grey);
-  font-size: 14px;
+  font-size: 17px;
   margin: 0;
 }
 

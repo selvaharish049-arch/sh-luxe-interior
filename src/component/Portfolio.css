@@ -42,10 +42,12 @@
 
 /* Subtitle styling */
 .portfolio-subtitle {
-  font-size: 15px;
+  font-family: var(--font-sub, var(--font-display));
+  font-size: 20px;
   color: var(--muted-grey);
   margin: 0 0 45px 0;
-  font-weight: 400;
+  font-weight: 500;
+  font-style: italic;
 }
 
 /* Flex Grid container for 3 images */

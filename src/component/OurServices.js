@@ -1,4 +1,5 @@
 import React from 'react';
+import { handleCardTiltMove, handleCardTiltLeave } from '../utils/luxury3D';
 import './OurServices.css';
 
 const OurServices = () => {
@@ -10,7 +11,11 @@ const OurServices = () => {
 
       <div className="services-container">
         {/* Interior Design */}
-        <div className="service-box">
+        <div
+          className="service-box luxury-3d-tilt"
+          onMouseMove={handleCardTiltMove}
+          onMouseLeave={handleCardTiltLeave}
+        >
           <div className="service-icon-circle">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#8a7c75" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
               <rect x="4" y="4" width="16" height="16" rx="1" />
@@ -23,7 +28,11 @@ const OurServices = () => {
         </div>
 
         {/* Space Planning */}
-        <div className="service-box">
+        <div
+          className="service-box luxury-3d-tilt"
+          onMouseMove={handleCardTiltMove}
+          onMouseLeave={handleCardTiltLeave}
+        >
           <div className="service-icon-circle">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#8a7c75" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="1" />
@@ -37,7 +46,11 @@ const OurServices = () => {
         </div>
 
         {/* Custom Furniture */}
-        <div className="service-box">
+        <div
+          className="service-box luxury-3d-tilt"
+          onMouseMove={handleCardTiltMove}
+          onMouseLeave={handleCardTiltLeave}
+        >
           <div className="service-icon-circle">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#8a7c75" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
               <path d="M6 18V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11" />

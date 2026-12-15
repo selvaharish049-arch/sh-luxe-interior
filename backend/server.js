@@ -16,22 +16,57 @@ app.post("/api/register", (req, res) => {
     if (!email || !password) {
         return res.status(400).json({ message: "Email and password are required" });
     }
+    if (String(password).trim().length < 8) {
+        return res.status(400).json({ message: "Password must be at least 8 characters" });
+    }
 
+    const cleanEmail = String(email).trim().toLowerCase();
+    const cleanPass = String(password).trim();
+    const cleanName = String(username || cleanEmail.split('@')[0]).trim();
     const sql = "INSERT INTO users (username, email, password) VALUES (?, ?, ?)";
 
-    db.query(sql, [username || email, email, password], (err) => {
+    db.query(sql, [cleanName, cleanEmail, cleanPass], (err) => {
         if (err) {
             console.log("MySQL register notice (falling back to JSON):", err.message || err);
             const users = loadJson('users.json', []);
-            const cleanEmail = String(email).trim().toLowerCase();
             if (!users.some(u => u && String(u.email || '').trim().toLowerCase() === cleanEmail)) {
-                users.push({ username: username || cleanEmail, email: cleanEmail, createdAt: new Date().toISOString() });
+                users.push({ username: cleanName, email: cleanEmail, password: cleanPass, createdAt: new Date().toISOString() });
                 saveJson('users.json', users);
             }
             return res.json({ message: "User registered successfully" });
         }
 
         res.json({ message: "User registered successfully" });
+    });
+});
+
+app.post("/api/login", (req, res) => {
+    const { email, password } = req.body || {};
+    if (!email || !password) {
+        return res.status(400).json({ message: "Email and password are required" });
+    }
+
+    const cleanEmail = String(email).trim().toLowerCase();
+    const cleanPass = String(password).trim();
+
+    db.query("SELECT username, email, password FROM users WHERE LOWER(email) = ? LIMIT 1", [cleanEmail], (err, rows) => {
+        if (!err && Array.isArray(rows) && rows.length > 0) {
+            const user = rows[0];
+            if (String(user.password || '').trim() === cleanPass) {
+                return res.json({ success: true, user: { username: user.username, email: user.email } });
+            }
+            return res.status(401).json({ message: "Incorrect password" });
+        }
+
+        const users = loadJson('users.json', []);
+        const found = users.find(u => u && String(u.email || '').trim().toLowerCase() === cleanEmail);
+        if (!found) {
+            return res.status(404).json({ message: "User not found" });
+        }
+        if (found.password && String(found.password).trim() !== cleanPass) {
+            return res.status(401).json({ message: "Incorrect password" });
+        }
+        return res.json({ success: true, user: { username: found.username, email: found.email } });
     });
 });
 

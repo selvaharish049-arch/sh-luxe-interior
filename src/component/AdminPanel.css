@@ -21,9 +21,10 @@
 }
 
 .admin-header p {
+  font-family: var(--font-sub, var(--font-sans));
   color: var(--muted-grey);
   margin: 0;
-  font-size: 15px;
+  font-size: 18px;
 }
 
 .admin-message {
@@ -51,6 +52,11 @@
   box-shadow: var(--shadow-soft);
   border: 1px solid var(--sage-border);
   padding: 25px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-card:hover {
+  box-shadow: var(--shadow-hover);
 }
 
 .admin-card h2 {
