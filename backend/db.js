@@ -9,10 +9,14 @@ const db = mysql.createConnection({
 
 db.connect((err) => {
     if (err) {
-        console.log("Database connection error:", err);
+        console.log("Database connection error:", err.message || err);
     } else {
         console.log("MySQL Connected Successfully");
     }
+});
+
+db.on("error", (err) => {
+    console.log("MySQL connection notice:", err.message || err);
 });
 
 module.exports = db;

@@ -8,16 +8,27 @@ const db =require("./db");
 
 const app = express();
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
 app.post("/api/register", (req, res) => {
-    const { username, email, password } = req.body;
+    const { username, email, password } = req.body || {};
+    if (!email || !password) {
+        return res.status(400).json({ message: "Email and password are required" });
+    }
 
     const sql = "INSERT INTO users (username, email, password) VALUES (?, ?, ?)";
 
-    db.query(sql, [username, email, password], (err, result) => {
+    db.query(sql, [username || email, email, password], (err) => {
         if (err) {
-            console.log(err);
-            return res.status(500).json({ message: "Database error" });
+            console.log("MySQL register notice (falling back to JSON):", err.message || err);
+            const users = loadJson('users.json', []);
+            const cleanEmail = String(email).trim().toLowerCase();
+            if (!users.some(u => u && String(u.email || '').trim().toLowerCase() === cleanEmail)) {
+                users.push({ username: username || cleanEmail, email: cleanEmail, createdAt: new Date().toISOString() });
+                saveJson('users.json', users);
+            }
+            return res.json({ message: "User registered successfully" });
         }
 
         res.json({ message: "User registered successfully" });
@@ -50,6 +61,66 @@ const storage = multer.diskStorage({
   }
 });
 const upload = multer({ storage });
+const productUpload = upload.fields([
+  { name: 'image', maxCount: 1 },
+  { name: 'image2', maxCount: 1 },
+  { name: 'image3', maxCount: 1 }
+]);
+
+function resolveUploadedImageUrl(req, fieldName, urlBodyKey, fallbackUrl) {
+  const file = req.files && req.files[fieldName] && req.files[fieldName][0];
+  if (file) {
+    const host = req.get('host');
+    const protocol = req.headers['x-forwarded-proto'] || req.protocol;
+    return `${protocol}://${host}/uploads/${file.filename}`;
+  }
+  if (req.body && req.body[urlBodyKey]) {
+    return req.body[urlBodyKey];
+  }
+  return fallbackUrl;
+}
+
+function buildProductPayload(req, existingProd, targetId, defaultCategory) {
+  const body = req.body || {};
+  const { name, price, category, description, material, dimensions, color, warranty, assemblyRequired, discountPercent } = body;
+  const cleanCategory = (category || (existingProd && existingProd.category) || defaultCategory || 'modularkitchen').trim().toLowerCase();
+
+  const existingImg = (existingProd && existingProd.img) || 'https://via.placeholder.com/300?text=No+Image';
+  const mainImg = resolveUploadedImageUrl(req, 'image', 'imageUrl', existingImg);
+  const existingImages = (existingProd && Array.isArray(existingProd.images)) ? existingProd.images : [];
+  const img2 = resolveUploadedImageUrl(req, 'image2', 'imageUrl2', existingImages[1] || mainImg);
+  const img3 = resolveUploadedImageUrl(req, 'image3', 'imageUrl3', existingImages[2] || mainImg);
+
+  const existingSpecs = (existingProd && existingProd.specifications) || {};
+  const specs = {
+    "Material": material || existingSpecs.Material || 'Premium Finish',
+    "Dimensions": dimensions || existingSpecs.Dimensions || 'Standard Size',
+    "Color": color || existingSpecs.Color || 'As shown',
+    "Warranty": warranty || existingSpecs.Warranty || '1 Year brand warranty',
+    "Assembly Required": assemblyRequired || existingSpecs['Assembly Required'] || 'No'
+  };
+
+  const payload = {
+    "id": targetId,
+    "name": name || (existingProd ? existingProd.name : 'Custom Product'),
+    "price": price || (existingProd ? existingProd.price : '₹20,000'),
+    "img": mainImg,
+    "images": [mainImg, img2, img3],
+    "category": cleanCategory,
+    "rating": (existingProd && existingProd.rating) ? existingProd.rating : 4.5,
+    "description": description || (existingProd ? existingProd.description : ''),
+    "specifications": specs
+  };
+
+  if (discountPercent !== undefined && discountPercent !== '') {
+    const parsedDiscount = parseInt(discountPercent, 10);
+    if (!Number.isNaN(parsedDiscount)) {
+      payload.discountPercent = parsedDiscount;
+    }
+  }
+
+  return payload;
+}
 
 // Helper to load JSON
 function loadJson(filename, defaultVal) {
@@ -210,61 +281,22 @@ app.get('/api/products', (req, res) => {
   res.json(products);
 });
 
-app.post('/api/products', upload.single('image'), (req, res) => {
+app.post('/api/products', productUpload, (req, res) => {
   const products = loadJson('products.json', defaultProducts);
-
-  const { id, name, price, category, description, material, dimensions, color, warranty, assemblyRequired } = req.body;
+  const body = req.body || {};
+  const { id, category } = body;
 
   if (!category || typeof category !== 'string' || !category.trim()) {
     return res.status(400).json({ error: `Category is required. Product not stored.` });
   }
 
-  const cleanCategory = category.trim().toLowerCase();
-
-  // Specifications
-  const specs = {
-    "Material": material || 'Premium Finish',
-    "Dimensions": dimensions || 'Standard Size',
-    "Color": color || 'As shown',
-    "Warranty": warranty || '1 Year brand warranty',
-    "Assembly Required": assemblyRequired || 'No'
-  };
-
-  // Handle image upload
-  let imgUrl = "";
-  if (req.file) {
-    const host = req.get('host');
-    const protocol = req.headers['x-forwarded-proto'] || req.protocol;
-    imgUrl = `${protocol}://${host}/uploads/${req.file.filename}`;
-  } else {
-    imgUrl = req.body.imageUrl || 'https://via.placeholder.com/300?text=No+Image';
-  }
-
   const targetId = id ? String(id).trim() : `custom-${crypto.randomUUID().replace(/-/g, '').slice(0, 8)}`;
-
-  // Find existing product index to update in place instead of duplicating
   const existingIdx = products.findIndex(p => p && p.id !== undefined && p.id !== null && String(p.id).trim().toLowerCase() === targetId.toLowerCase());
-
-  let existingImg = 'https://via.placeholder.com/300?text=No+Image';
-  if (existingIdx !== -1 && products[existingIdx] && products[existingIdx].img) {
-    existingImg = products[existingIdx].img;
-  }
-
-  const finalImg = (req.file || req.body.imageUrl) ? imgUrl : (existingImg || imgUrl);
-
-  const newProd = {
-    "id": targetId,
-    "name": name || (existingIdx !== -1 ? products[existingIdx].name : 'Custom Product'),
-    "price": price || (existingIdx !== -1 ? products[existingIdx].price : '₹20,000'),
-    "img": finalImg,
-    "category": cleanCategory,
-    "rating": (existingIdx !== -1 && products[existingIdx].rating) ? products[existingIdx].rating : 4.5,
-    "description": description || (existingIdx !== -1 ? products[existingIdx].description : ''),
-    "specifications": specs
-  };
+  const existingProd = existingIdx !== -1 ? products[existingIdx] : null;
+  const newProd = buildProductPayload(req, existingProd, targetId);
 
   if (existingIdx !== -1) {
-    products[existingIdx] = { ...products[existingIdx], ...newProd };
+    products[existingIdx] = { ...existingProd, ...newProd };
   } else {
     products.unshift(newProd);
   }
@@ -278,46 +310,18 @@ app.post('/api/products', upload.single('image'), (req, res) => {
   res.status(201).json(newProd);
 });
 
-app.put('/api/products/:id', upload.single('image'), (req, res) => {
+app.put('/api/products/:id', productUpload, (req, res) => {
   const reqId = (req.params.id || '').trim();
+  if (!req.body) req.body = {};
   req.body.id = reqId;
   const products = loadJson('products.json', defaultProducts);
 
-  const { name, price, category, description, material, dimensions, color, warranty, assemblyRequired } = req.body;
-  const cleanCategory = (category || 'modularkitchen').trim().toLowerCase();
-
   const existingIdx = products.findIndex(p => p && p.id !== undefined && p.id !== null && String(p.id).trim().toLowerCase() === reqId.toLowerCase());
-
-  let imgUrl = existingIdx !== -1 ? products[existingIdx].img : "";
-  if (req.file) {
-    const host = req.get('host');
-    const protocol = req.headers['x-forwarded-proto'] || req.protocol;
-    imgUrl = `${protocol}://${host}/uploads/${req.file.filename}`;
-  } else if (req.body.imageUrl) {
-    imgUrl = req.body.imageUrl;
-  }
-
-  const specs = {
-    "Material": material || (existingIdx !== -1 ? products[existingIdx].specifications?.Material : 'Premium Finish'),
-    "Dimensions": dimensions || (existingIdx !== -1 ? products[existingIdx].specifications?.Dimensions : 'Standard Size'),
-    "Color": color || (existingIdx !== -1 ? products[existingIdx].specifications?.Color : 'As shown'),
-    "Warranty": warranty || (existingIdx !== -1 ? products[existingIdx].specifications?.Warranty : '1 Year brand warranty'),
-    "Assembly Required": assemblyRequired || (existingIdx !== -1 ? products[existingIdx].specifications?.['Assembly Required'] : 'No')
-  };
-
-  const updatedProd = {
-    "id": reqId,
-    "name": name || (existingIdx !== -1 ? products[existingIdx].name : 'Product'),
-    "price": price || (existingIdx !== -1 ? products[existingIdx].price : '₹20,000'),
-    "img": imgUrl || 'https://via.placeholder.com/300?text=No+Image',
-    "category": cleanCategory,
-    "rating": existingIdx !== -1 ? products[existingIdx].rating : 4.5,
-    "description": description || (existingIdx !== -1 ? products[existingIdx].description : ''),
-    "specifications": specs
-  };
+  const existingProd = existingIdx !== -1 ? products[existingIdx] : null;
+  const updatedProd = buildProductPayload(req, existingProd, reqId, 'modularkitchen');
 
   if (existingIdx !== -1) {
-    products[existingIdx] = { ...products[existingIdx], ...updatedProd };
+    products[existingIdx] = { ...existingProd, ...updatedProd };
   } else {
     products.unshift(updatedProd);
   }
@@ -644,7 +648,7 @@ app.post('/api/orders/create', async (req, res) => {
   const existingOrders = loadJson('orders.json', []);
   
   // Normalize incoming orderId
-  const rawId = req.body.orderId ? req.body.orderId.trim().toUpperCase() : '';
+  const rawId = req.body && req.body.orderId ? String(req.body.orderId).trim().toUpperCase() : '';
   const nowMs = Date.now();
 
   // Check if duplicate order exists by orderId OR by customer+phone+total created within last 60 seconds
@@ -671,9 +675,16 @@ app.post('/api/orders/create', async (req, res) => {
     return res.status(200).json(existingDuplicate);
   }
 
-  // Auto-generate unique Order ID (e.g. SH-104)
-  const nextNum = 101 + existingOrders.length;
-  const generatedId = rawId || `SH-${nextNum}`;
+  // Auto-generate unique Order ID (e.g. SH-104) without colliding after deletions
+  const maxExistingNum = existingOrders.reduce((max, o) => {
+    const match = o && typeof o.orderId === 'string' && o.orderId.match(/^SH-(\d+)$/i);
+    if (match) {
+      const num = parseInt(match[1], 10);
+      return num > max ? num : max;
+    }
+    return max;
+  }, 100);
+  const generatedId = rawId || `SH-${maxExistingNum + 1}`;
   
   const stepNum = parseInt(currentStep || 1, 10);
   const stepsArr = createDefaultSteps(stepNum);
@@ -792,6 +803,14 @@ app.delete('/api/orders/:orderId', async (req, res) => {
 
   console.log(`[DELETE ORDER] Order '${searchId}' removed. (Before: ${beforeCount}, After: ${existingOrders.length})`);
   res.json({ success: true, message: `Order ${searchId} deleted permanently.` });
+});
+
+// Global error handler for multer / JSON parsing errors
+app.use((err, req, res, next) => {
+  if (!err) return next();
+  console.error('Server middleware error:', err.message || err);
+  const status = err.status || (err.name === 'MulterError' ? 400 : 500);
+  res.status(status).json({ error: err.message || 'Internal server error' });
 });
 
 // Start server

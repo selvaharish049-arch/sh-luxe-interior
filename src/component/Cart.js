@@ -15,7 +15,7 @@ const Cart = ({ cartItems, setCartItems, onClose, isLoggedIn }) => {
   const [panError, setPanError] = useState('');
 
   const totalAmount = cartItems.reduce((total, item) => {
-    const priceValue = parseInt(item.price.replace(/[₹,]/g, '')) || 0;
+    const priceValue = parseInt(String(item.price || '0').replace(/[₹,]/g, ''), 10) || 0;
     return total + priceValue;
   }, 0);
 
@@ -127,6 +127,8 @@ const Cart = ({ cartItems, setCartItems, onClose, isLoggedIn }) => {
       }
     } catch (err) {
       console.error('Backend DB Notice:', err);
+    } finally {
+      setIsSubmitting(false);
     }
 
     // Save/Update order to localStorage with final server orderId
@@ -139,7 +141,7 @@ const Cart = ({ cartItems, setCartItems, onClose, isLoggedIn }) => {
       window.dispatchEvent(new Event('orderStatusUpdated'));
     } catch (e) {}
 
-    const trackingLink = `http://localhost:3000/track?id=${newOrderObj.orderId}`;
+    const trackingLink = `${window.location.origin}/track?id=${newOrderObj.orderId}`;
 
     // Format WhatsApp order message
     const message = `*LUXE INTERIOR - CART ORDER*

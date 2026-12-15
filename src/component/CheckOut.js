@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../config/apiConfig';
+import { fileToBase64 } from '../data/productsData';
 import './CheckOut.css';
 
 const Checkout = () => {
@@ -38,7 +39,7 @@ const Checkout = () => {
     );
   }
 
-  const priceNum = parseInt(product.price.replace(/[₹,]/g, '')) || 0;
+  const priceNum = parseInt(String(product.price || '0').replace(/[₹,]/g, ''), 10) || 0;
   const totalAmount = priceNum * quantity;
 
   const handleInputChange = (e) => {
@@ -59,15 +60,14 @@ const Checkout = () => {
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleCustomPicUpload = (e) => {
+  const handleCustomPicUpload = async (e) => {
     const file = e.target.files[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setCustomPicPreview(reader.result);
-        setCustomPicData(reader.result);
-      };
-      reader.readAsDataURL(file);
+      const compressed = await fileToBase64(file, 800, 800, 0.7);
+      if (compressed) {
+        setCustomPicPreview(compressed);
+        setCustomPicData(compressed);
+      }
     }
   };
 
@@ -144,7 +144,7 @@ const Checkout = () => {
     setCreatedOrder(newOrderObj);
 
     // 2. Format WhatsApp message for Admin (+91 6379183549)
-    const trackingLink = `http://localhost:3000/track?id=${newOrderObj.orderId}`;
+    const trackingLink = `${window.location.origin}/track?id=${newOrderObj.orderId}`;
     const message = `*LUXE INTERIOR - NEW CUSTOM SOLUTION ORDER*
 ----------------------------------------
 📌 *Tracking Code:* ${newOrderObj.orderId}

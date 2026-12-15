@@ -167,10 +167,6 @@ const LoginModal = ({ onClose, setIsLoggedIn, setUserRole, setCurrentUser }) => 
           return;
         }
       }
-      
-      if (typeof onClose === 'function') {
-        onClose();
-      }
     }
   };
 

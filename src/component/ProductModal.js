@@ -208,7 +208,10 @@ const ProductModal = ({ product, onClose, addToCart, isLoggedIn, userRole, trigg
           consultationObj.orderId = orderRes.orderId;
         }
       }
-    } catch (err) {}
+    } catch (err) {
+    } finally {
+      setIsSubmitting(false);
+    }
 
     try {
       const stored = localStorage.getItem('luxe_customer_orders');
@@ -219,10 +222,10 @@ const ProductModal = ({ product, onClose, addToCart, isLoggedIn, userRole, trigg
       window.dispatchEvent(new Event('orderStatusUpdated'));
     } catch (err) {}
 
-    const trackingLink = `http://localhost:3000/track?id=${trackingCode}`;
+    const trackingLink = `${window.location.origin}/track?id=${consultationObj.orderId}`;
     const msg = `*LUXE INTERIORS - NEW BOOK A CONSULTATION*
 ----------------------------------------
-📌 *Tracking Order ID:* ${trackingCode}
+📌 *Tracking Order ID:* ${consultationObj.orderId}
 🔗 *Track Live Progress:* ${trackingLink}
 ----------------------------------------
 *Customer Information:*
@@ -247,7 +250,7 @@ Please contact me to schedule our consultation. Thank you!`;
     window.open(`https://wa.me/916379183549?text=${encodeURIComponent(msg)}`, '_blank');
     setShowConsultModal(false);
     onClose();
-    navigate(`/track?id=${trackingCode}`);
+    navigate(`/track?id=${consultationObj.orderId}`);
   };
 
   if (!product) return null;

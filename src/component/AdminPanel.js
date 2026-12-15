@@ -216,7 +216,18 @@ const AdminPanel = ({ isLoggedIn, userRole }) => {
       setImageType('url');
       setImageUrl(item.img);
       setImagePreview(item.img);
+    } else {
+      setImageUrl('');
+      setImagePreview('');
     }
+    const extraImgs = Array.isArray(item.images) ? item.images : [];
+    setImageUrl2(extraImgs[1] && extraImgs[1] !== item.img ? extraImgs[1] : '');
+    setImagePreview2(extraImgs[1] && extraImgs[1] !== item.img ? extraImgs[1] : '');
+    setImageUrl3(extraImgs[2] && extraImgs[2] !== item.img ? extraImgs[2] : '');
+    setImagePreview3(extraImgs[2] && extraImgs[2] !== item.img ? extraImgs[2] : '');
+    setImageFile(null);
+    setImageFile2(null);
+    setImageFile3(null);
     const formElem = document.getElementById('admin-product-form-card');
     if (formElem) {
       formElem.scrollIntoView({ behavior: 'smooth' });
@@ -242,6 +253,12 @@ const AdminPanel = ({ isLoggedIn, userRole }) => {
     setImageUrl('');
     setImageFile(null);
     setImagePreview('');
+    setImageUrl2('');
+    setImageFile2(null);
+    setImagePreview2('');
+    setImageUrl3('');
+    setImageFile3(null);
+    setImagePreview3('');
   };
 
   const handleFormSubmit = async (e) => {
@@ -397,7 +414,7 @@ Thank you for consulting Luxe Interior! Here is our custom interior solution pro
 📞 *Contact Number:* ${solutionForm.phone}
 ----------------------------------------
 📌 *Tracking Code:* ${trackingCode}
-🔗 *Track Status:* http://localhost:3000/track?id=${trackingCode}
+🔗 *Track Status:* ${window.location.origin}/track?id=${trackingCode}
 ----------------------------------------
 Please review this solution and let us know if you'd like to proceed! Thank you.`;
 

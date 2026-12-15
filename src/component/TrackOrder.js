@@ -179,6 +179,8 @@ const TrackOrder = ({ triggerLogin }) => {
     setLoading(true);
     setError('');
 
+    const deletedIds = getDeletedOrderIds();
+
     // 1. Try Backend API first with fast 1.5s timeout
     try {
       const controller = new AbortController();
@@ -192,16 +194,17 @@ const TrackOrder = ({ triggerLogin }) => {
 
       if (response.ok) {
         const data = await response.json();
-        setOrderData(data);
-        setLoading(false);
-        return;
+        if (data && data.orderId && !deletedIds.includes(String(data.orderId).toLowerCase().trim())) {
+          setOrderData(data);
+          setLoading(false);
+          return;
+        }
       }
     } catch (err) {
       // Backend offline or timeout -> fallback to local lookup
     }
 
     // 2. Search local storage saved orders or fallback DEMO_ORDERS
-    const deletedIds = getDeletedOrderIds();
     let localCustomOrders = [];
     try {
       const stored = localStorage.getItem('luxe_customer_orders');
@@ -565,10 +568,16 @@ const TrackOrder = ({ triggerLogin }) => {
             <div className="timeline-section">
               <h3 className="timeline-heading">Delivery Execution Timeline</h3>
               <div className="timeline-stepper">
-                {orderData.steps && orderData.steps.map((step, index) => {
+                {((orderData.steps && orderData.steps.length > 0) ? orderData.steps : [
+                  { stepNumber: 1, title: 'Order Confirmed & Site Survey', date: orderData.orderDate || 'Completed', description: 'Order details recorded and initial site survey scheduled.' },
+                  { stepNumber: 2, title: '3D Design & Material Finalized', date: 'Est. Step 2', description: 'Design renders, wood grade, and finish selection.' },
+                  { stepNumber: 3, title: 'Carpentry & Factory Production', date: 'Est. Step 3', description: 'Precision CNC cutting and edge-banding at workshop.' },
+                  { stepNumber: 4, title: 'Site Installation & Final Delivery', date: orderData.expectedCompletionDate || 'Upcoming', description: 'On-site assembly and final quality handover.' }
+                ]).map((step, index, stepsArr) => {
                   const stepNum = step.stepNumber || index + 1;
-                  const isCompleted = stepNum < orderData.currentStep;
-                  const isActive = stepNum === orderData.currentStep;
+                  const currentStep = orderData.currentStep || 1;
+                  const isCompleted = stepNum < currentStep;
+                  const isActive = stepNum === currentStep;
 
                   let stepClass = 'pending';
                   if (isCompleted) stepClass = 'completed';
@@ -580,7 +589,7 @@ const TrackOrder = ({ triggerLogin }) => {
                         <div className="step-circle">
                           {isCompleted ? '✓' : stepNum}
                         </div>
-                        {index < orderData.steps.length - 1 && (
+                        {index < stepsArr.length - 1 && (
                           <div className={`step-line ${isCompleted ? 'filled' : ''}`}></div>
                         )}
                       </div>
@@ -589,7 +598,7 @@ const TrackOrder = ({ triggerLogin }) => {
                         <div className="step-title-row">
                           <h4 className="step-title">{step.title}</h4>
                           <span className={`status-pill ${stepClass}`}>
-                            {getStepStatusText(stepNum, orderData.currentStep)}
+                            {getStepStatusText(stepNum, currentStep)}
                           </span>
                         </div>
                         {step.date && <p className="step-date">📅 {step.date}</p>}

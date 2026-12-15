@@ -104,6 +104,7 @@ const HomeDecor = () => {
       const customCats = await fetchCraftsmanshipCategories();
       const items = buildHomeDecorItems(allProds, deletedSlugs, customCats);
       setSliderItems(items);
+      setCurrentIndex(prev => (items.length === 0 ? 0 : Math.min(prev, items.length - 1)));
     } catch (err) {
       console.error("Failed to load Home Decor products:", err);
     }
@@ -145,10 +146,12 @@ const HomeDecor = () => {
   }, []);
 
   const handlePrev = () => {
+    if (sliderItems.length === 0) return;
     setCurrentIndex((prev) => (prev === 0 ? sliderItems.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
+    if (sliderItems.length === 0) return;
     setCurrentIndex((prev) => (prev === sliderItems.length - 1 ? 0 : prev + 1));
   };
 

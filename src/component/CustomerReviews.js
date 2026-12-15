@@ -47,14 +47,15 @@ const CustomerReviews = ({ isLoggedIn, userRole }) => {
     const dbReviews = reviews.map((rev, index) => {
       // Alternate backdrops and assign locations/subtitles
       const backdrop = index % 2 === 0 ? testimonialBedroom : testimonialLivingRoom;
+      const revNameLower = String(rev.name || '').toLowerCase();
       let subtitle = "Verified Customer";
-      if (rev.name.toLowerCase().includes("sivakumar")) {
+      if (revNameLower.includes("sivakumar")) {
         subtitle = "Homeowner, Chennai";
-      } else if (rev.name.toLowerCase().includes("deepika")) {
+      } else if (revNameLower.includes("deepika")) {
         subtitle = "Homeowner, Bangalore";
-      } else if (rev.name.toLowerCase().includes("arun")) {
+      } else if (revNameLower.includes("arun")) {
         subtitle = "Homeowner, Coimbatore";
-      } else if (rev.name.toLowerCase().includes("priya")) {
+      } else if (revNameLower.includes("priya")) {
         subtitle = "Homeowner, Madurai";
       }
       return {
@@ -117,8 +118,10 @@ const CustomerReviews = ({ isLoggedIn, userRole }) => {
     if (res) {
       setFormData({ name: '', rating: 5, comment: '' });
       setMessage("⭐ Thank you! Your review has been published.");
-      loadReviews();
-      setActiveIndex(mergedReviews.length); // Slide to the newly added review
+      const updatedList = await getAllReviews();
+      setReviews(updatedList);
+      const newIdx = updatedList.findIndex(r => r && String(r.id) === String(res.id));
+      setActiveIndex(newIdx !== -1 ? newIdx + 1 : 1);
       setTimeout(() => setMessage(''), 4000);
     } else {
       alert("Failed to submit review. Is backend online?");
@@ -153,7 +156,8 @@ const CustomerReviews = ({ isLoggedIn, userRole }) => {
     return stars;
   };
 
-  const currentReview = mergedReviews[activeIndex] || featuredReviews[0];
+  const safeIndex = activeIndex >= 0 && activeIndex < mergedReviews.length ? activeIndex : 0;
+  const currentReview = mergedReviews[safeIndex] || featuredReviews[0];
 
   return (
     <div className="customer-reviews-section">

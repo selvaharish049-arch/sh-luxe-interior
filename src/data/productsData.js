@@ -310,7 +310,7 @@ export const addCustomProduct = async (formData) => {
     
     const description = formData.get('description') || 'Premium custom crafted furniture piece.';
     const discountPercent = parseInt(formData.get('discountPercent') || '26', 10);
-    const cleanPrice = parseInt(price.replace(/[₹,]/g, ''), 10) || 10000;
+    const cleanPrice = parseInt(String(price).replace(/[₹,]/g, ''), 10) || 10000;
     const originalPrice = Math.round(cleanPrice / (1 - Math.min(discountPercent, 90) / 100));
     const original = `₹${originalPrice.toLocaleString()}`;
     
@@ -381,12 +381,25 @@ export const addCustomProduct = async (formData) => {
 
     // Save to server
     const baseUrl = API_BASE_URL;
+    let savedProduct = newProduct;
 
     try {
-      await fetch(`${baseUrl}/api/products`, {
+      const res = await fetch(`${baseUrl}/api/products`, {
         method: 'POST',
         body: formData
       });
+      if (res.ok) {
+        const serverProd = await res.json();
+        if (serverProd && serverProd.id) {
+          savedProduct = sanitizeProduct({ ...newProduct, ...serverProd });
+          const refreshedCustom = getStoredCustomProducts();
+          const idx = refreshedCustom.findIndex(p => p && String(p.id).trim() === id);
+          if (idx !== -1) {
+            refreshedCustom[idx] = savedProduct;
+            saveCustomProductsLocally(refreshedCustom);
+          }
+        }
+      }
     } catch (err) {
       console.log("Server sync failed, saved locally.");
     }
@@ -395,9 +408,9 @@ export const addCustomProduct = async (formData) => {
     if (cachedServerProducts) {
       const idx = cachedServerProducts.findIndex(p => p && String(p.id).trim() === id);
       if (idx !== -1) {
-        cachedServerProducts[idx] = newProduct;
+        cachedServerProducts[idx] = savedProduct;
       } else {
-        cachedServerProducts.unshift(newProduct);
+        cachedServerProducts.unshift(savedProduct);
       }
     }
 
@@ -405,7 +418,7 @@ export const addCustomProduct = async (formData) => {
     window.dispatchEvent(new Event('productUpdated'));
     window.dispatchEvent(new Event('storage'));
 
-    return { success: true, product: newProduct };
+    return { success: true, product: savedProduct };
   } catch (e) {
     console.error("Failed to add product:", e);
     return null;
@@ -485,20 +498,6 @@ export const getDeletedCraftsmanshipCategorySlugs = () => {
   try {
     const raw = localStorage.getItem(DELETED_CAT_KEY);
     const list = raw ? JSON.parse(raw) : [];
-
-    const baseUrl = API_BASE_URL;
-
-    fetch(`${baseUrl}/api/deleted-craftsmanship-categories`)
-      .then(res => res.ok ? res.json() : [])
-      .then(serverDeleted => {
-        if (Array.isArray(serverDeleted) && serverDeleted.length > 0) {
-          const merged = Array.from(new Set([...list, ...serverDeleted])).map(s => String(s).toLowerCase().trim());
-          localStorage.setItem(DELETED_CAT_KEY, JSON.stringify(merged));
-          window.dispatchEvent(new Event('craftsmanshipCategoryUpdated'));
-        }
-      })
-      .catch(() => {});
-
     return (Array.isArray(list) ? list : []).map(s => String(s).toLowerCase().trim());
   } catch (e) {
     return [];
@@ -532,30 +531,7 @@ export const getStoredCraftsmanshipCategories = () => {
   try {
     const raw = localStorage.getItem(CUSTOM_CAT_KEY);
     const list = raw ? JSON.parse(raw) : [];
-    const deleted = getDeletedCraftsmanshipCategorySlugs().map(s => String(s).toLowerCase().trim());
-    
-    // Fast background sync with server database
-    const baseUrl = API_BASE_URL;
-
-    fetch(`${baseUrl}/api/craftsmanship-categories`)
-      .then(res => res.ok ? res.json() : [])
-      .then(serverCats => {
-        if (Array.isArray(serverCats) && serverCats.length > 0) {
-          const map = new Map();
-          [...list, ...serverCats].forEach(c => {
-            if (c && c.slug) {
-              const cleanSlug = String(c.slug).toLowerCase().trim();
-              if (!deleted.includes(cleanSlug)) {
-                map.set(cleanSlug, { ...c, img: sanitizeImage(c.img) });
-              }
-            }
-          });
-          const merged = Array.from(map.values());
-          localStorage.setItem(CUSTOM_CAT_KEY, JSON.stringify(merged));
-          window.dispatchEvent(new Event('craftsmanshipCategoryUpdated'));
-        }
-      })
-      .catch(() => {});
+    const deleted = getDeletedCraftsmanshipCategorySlugs();
 
     return (Array.isArray(list) ? list : [])
       .filter(c => {

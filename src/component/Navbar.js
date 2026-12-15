@@ -110,8 +110,8 @@ const Navbar = ({ isLoggedIn, setIsLoggedIn, userRole, currentUser, onLogout, on
   };
 
   const getProfileInitials = () => {
-    if (currentUser && currentUser.name) {
-      return currentUser.name[0].toUpperCase();
+    if (currentUser && typeof currentUser.name === 'string' && currentUser.name.trim()) {
+      return currentUser.name.trim()[0].toUpperCase();
     }
     if (userRole === 'admin') return 'K';
     return 'C';

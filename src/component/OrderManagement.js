@@ -57,6 +57,8 @@ const OrderManagement = () => {
     // Filter out deleted IDs
     combinedOrders = combinedOrders.filter(o => o && o.orderId && !deletedIds.includes(String(o.orderId).toLowerCase().trim()));
 
+    let serverOrderIds = new Set();
+
     // Fast non-blocking fetch from backend API with 8-second timeout for Render response
     try {
       const controller = new AbortController();
@@ -66,6 +68,9 @@ const OrderManagement = () => {
       if (response.ok) {
         const serverData = await response.json();
         if (Array.isArray(serverData) && serverData.length > 0) {
+          serverData.forEach(o => {
+            if (o && o.orderId) serverOrderIds.add(String(o.orderId).toLowerCase().trim());
+          });
           const map = new Map();
           [...combinedOrders, ...serverData].forEach(o => {
             if (o && o.orderId) {
@@ -101,15 +106,18 @@ const OrderManagement = () => {
     setOrders(finalOrders);
     setLoading(false);
 
-    // Sync any unsynced local orders to backend server database so PC and Mobile show identical database orders
+    // Sync only unsynced local-only orders to backend server database
     try {
       finalOrders.forEach((ord) => {
         if (ord && ord.orderId) {
-          fetch(`${API_BASE_URL}/orders/create`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(ord)
-          }).catch(() => {});
+          const cleanId = String(ord.orderId).toLowerCase().trim();
+          if (!serverOrderIds.has(cleanId)) {
+            fetch(`${API_BASE_URL}/orders/create`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(ord)
+            }).catch(() => {});
+          }
         }
       });
     } catch (e) {}
@@ -162,11 +170,30 @@ Thank you for choosing Luxe Interior! Please reply if you have any questions.`;
   const handleSaveStatusUpdate = async () => {
     if (!selectedOrder) return;
 
+    const defaultStageTitles = [
+      { stepNumber: 1, title: 'Order Confirmed', description: 'Initial advance received, site measurement completed, and project scope finalized.' },
+      { stepNumber: 2, title: 'Design & Material Selection', description: '3D renders approved. Wood grade, laminate shade, and hardware selected.' },
+      { stepNumber: 3, title: 'Carpentry & Production', description: 'Precision CNC cutting and edge-banding in progress at factory workshop.' },
+      { stepNumber: 4, title: 'Site Installation & Delivery', description: 'On-site carcass mounting, countertop fitting, and final quality handover.' }
+    ];
+
     const updatedOrders = orders.map(ord => {
       if (String(ord.orderId) === String(selectedOrder.orderId)) {
+        const baseSteps = Array.isArray(ord.steps) && ord.steps.length === 4 ? ord.steps : defaultStageTitles;
+        const updatedSteps = baseSteps.map((step, idx) => {
+          const num = step.stepNumber || (idx + 1);
+          const status = num < updateStep ? 'completed' : num === updateStep ? 'active' : 'pending';
+          return {
+            ...step,
+            stepNumber: num,
+            status,
+            date: (stageDates && stageDates[num]) ? stageDates[num] : (step.date || '')
+          };
+        });
         return {
           ...ord,
           currentStep: updateStep,
+          steps: updatedSteps,
           notes: updateNotes,
           expectedCompletionDate: updateExpectedDate
         };

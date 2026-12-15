@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { 
   getAllProducts, 
@@ -34,6 +34,14 @@ const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
     'explore-mattress', 'explore-wardrobe', 'explore-sofacumbed', 'explore-bookshelf', 'explore-study'
   ];
 
+  const loadProducts = useCallback(async () => {
+    const list = await getAllProducts();
+    const cCats = await fetchCraftsmanshipCategories();
+    setProductsList(list);
+    setCustomCatsList(cCats);
+    setLoading(false);
+  }, []);
+
   useEffect(() => {
     loadProducts();
     window.addEventListener('productDataUpdated', loadProducts);
@@ -46,15 +54,7 @@ const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
       window.removeEventListener('craftsmanshipCategoryUpdated', loadProducts);
       window.removeEventListener('storage', loadProducts);
     };
-  }, [name, isLoggedIn]);
-
-  const loadProducts = async () => {
-    const list = await getAllProducts();
-    const cCats = await fetchCraftsmanshipCategories();
-    setProductsList(list);
-    setCustomCatsList(cCats);
-    setLoading(false);
-  };
+  }, [name, isLoggedIn, loadProducts]);
 
   const handleDeleteProduct = async (id, e) => {
     if (e) e.stopPropagation();
@@ -258,7 +258,7 @@ const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
     );
   } else {
     // 2. Specific product search or keyword queries
-    const exactMatch = productsList.find(p => p.name.toLowerCase() === query);
+    const exactMatch = productsList.find(p => p && p.name && p.name.toLowerCase() === query);
     
     if (exactMatch) {
       pageTitle = exactMatch.name;
@@ -283,7 +283,7 @@ const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
               <img src={exactMatch.img} alt={exactMatch.name} />
             </div>
             <div className="detail-info">
-              <span className="detail-cat-badge">{exactMatch.category.toUpperCase()}</span>
+              <span className="detail-cat-badge">{(exactMatch.category || '').toUpperCase()}</span>
               <h2>{exactMatch.name}</h2>
               <p className="detail-price">{exactMatch.price}</p>
               <p className="detail-desc">{exactMatch.description || "Premium craft piece designed to enrich your lifestyle."}</p>
@@ -334,9 +334,11 @@ const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
     } else {
       // General keywords filter
       const searchResults = productsList.filter(p => 
-        p.name.toLowerCase().includes(query) || 
-        p.category.toLowerCase().includes(query) ||
-        (p.description && p.description.toLowerCase().includes(query))
+        p && (
+          String(p.name || '').toLowerCase().includes(query) || 
+          String(p.category || '').toLowerCase().includes(query) ||
+          (p.description && String(p.description).toLowerCase().includes(query))
+        )
       );
 
       pageTitle = `Search Results for "${name}"`;
