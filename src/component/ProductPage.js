@@ -177,17 +177,17 @@ const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
     renderedContent = (
       <div>
         {displayProducts.length === 0 ? (
-          <div className="search-empty" style={{ textAlign: 'center', padding: '60px 20px', background: '#faf8f5', borderRadius: '12px', margin: '20px 0' }}>
+          <div className="search-empty" style={{ textAlign: 'center', padding: '60px 20px', background: 'var(--ivory)', border: '1px solid var(--sage-border)', borderRadius: '14px', margin: '20px 0' }}>
             <div style={{ fontSize: '48px', marginBottom: '16px' }}>🛋️</div>
-            <h3 style={{ color: '#2c211e', fontSize: '20px', marginBottom: '8px' }}>No sub-products in "{pageTitle}" yet</h3>
-            <p className="no-items" style={{ color: '#666', fontSize: '14px', marginBottom: '20px' }}>
+            <h3 style={{ color: 'var(--burgundy)', fontSize: '20px', marginBottom: '8px' }}>No sub-products in "{pageTitle}" yet</h3>
+            <p className="no-items" style={{ color: 'var(--muted-grey)', fontSize: '14px', marginBottom: '20px' }}>
               We are currently crafting new custom designs for this collection.
             </p>
             {isLoggedIn && userRole === 'admin' ? (
               <button 
                 className="btn-back-home" 
                 onClick={() => navigate('/admin')}
-                style={{ background: '#c98544', color: '#fff', border: 'none', padding: '12px 24px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer' }}
+                style={{ background: 'var(--burgundy)', color: 'var(--ivory)', border: 'none', padding: '12px 24px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer' }}
               >
                 ➕ Add Sub-Products in Admin Panel
               </button>
@@ -245,7 +245,7 @@ const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
                       e.stopPropagation();
                       setSelectedProduct(item);
                     }}
-                    style={{ background: '#3e322d', color: '#fff', width: '100%', fontSize: '13px', padding: '10px 12px', borderRadius: '6px' }}
+                    style={{ background: 'var(--burgundy)', color: 'var(--ivory)', width: '100%', fontSize: '13px', padding: '10px 12px', borderRadius: '8px' }}
                   >
                     ✨ View Details & Customize
                   </button>
@@ -372,8 +372,8 @@ const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
                     const priceInfo = getPriceDetails(item.price, item);
                     return (
                       <div className="product-card-price-row">
-                        <span className="product-card-current-price" style={{ fontSize: '13px', color: '#7a6b65' }}>
-                          Est. Budget: <strong style={{ color: '#3e322d', fontSize: '15px' }}>{priceInfo.price}</strong>
+                        <span className="product-card-current-price" style={{ fontSize: '13px', color: 'var(--muted-grey)' }}>
+                          Est. Budget: <strong style={{ color: 'var(--burgundy)', fontSize: '15px' }}>{priceInfo.price}</strong>
                         </span>
                       </div>
                     );
@@ -385,7 +385,7 @@ const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
                         e.stopPropagation();
                         setSelectedProduct(item);
                       }}
-                      style={{ background: '#3e322d', color: '#fff', width: '100%', fontSize: '13px', padding: '10px 12px', borderRadius: '6px' }}
+                      style={{ background: 'var(--burgundy)', color: 'var(--ivory)', width: '100%', fontSize: '13px', padding: '10px 12px', borderRadius: '8px' }}
                     >
                       ✨ View Details & Customize
                     </button>
@@ -411,7 +411,7 @@ const ProductPage = ({ isLoggedIn, userRole, addToCart, triggerLogin }) => {
         {isCategoryQuery ? (
           <>
             <p className="collection-grid-sub" style={{ textAlign: 'center', marginTop: '10px' }}>FIND A FIT FOR YOUR HOUSE</p>
-            <h2 className="collection-grid-title" style={{ textAlign: 'center', marginBottom: '40px', fontFamily: "'Playfair Display', serif", fontSize: '28px', color: '#3e322d', fontWeight: '500' }}>{pageTitle}</h2>
+            <h2 className="collection-grid-title" style={{ textAlign: 'center', marginBottom: '40px', fontFamily: 'var(--font-display)', fontSize: '30px', color: 'var(--burgundy)', fontWeight: '600' }}>{pageTitle}</h2>
           </>
         ) : (
           <h1 className="page-heading">{pageTitle}</h1>

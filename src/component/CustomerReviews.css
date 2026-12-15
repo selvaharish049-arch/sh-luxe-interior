@@ -1,10 +1,10 @@
 .customer-reviews-section {
   padding: 80px 20px;
-  background-color: #fdfcfb;
-  border-top: 1px solid #f2ece4;
-  border-bottom: 1px solid #f2ece4;
-  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
-  color: #3e322d;
+  background: linear-gradient(135deg, rgba(242, 235, 221, 0.72) 0%, rgba(250, 248, 242, 0.85) 100%);
+  border-top: 1px solid var(--sage-border);
+  border-bottom: 1px solid var(--sage-border);
+  font-family: var(--font-sans);
+  color: var(--charcoal);
 }
 
 .section-header {
@@ -20,7 +20,7 @@
 .section-header::after {
   content: '';
   flex: 1;
-  border-bottom: 1px solid #e1d8cf;
+  border-bottom: 1px solid var(--sage-border);
 }
 
 .section-header::before {
@@ -32,10 +32,10 @@
 }
 
 .section-header h2 {
-  font-family: 'Playfair Display', 'Georgia', serif;
-  font-size: 24px;
-  color: #3e322d;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--burgundy);
+  font-weight: 600;
   margin: 0;
   letter-spacing: 0.5px;
 }
@@ -54,17 +54,17 @@
 .testimonial-slider-container {
   width: 100%;
   position: relative;
-  background: #FAF8F5; /* Warm off-white card background */
+  background: var(--ivory);
   border-radius: 20px;
-  box-shadow: 0 10px 40px rgba(62, 50, 45, 0.05);
-  border: 1px solid #f3ebe1;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--sage-border);
   overflow: hidden;
   transition: all 0.3s ease;
 }
 
 .testimonial-slider-container:hover {
   transform: translateY(-2px);
-  box-shadow: 0 15px 50px rgba(62, 50, 45, 0.08);
+  box-shadow: var(--shadow-hover);
 }
 
 /* Flex layout card split */
@@ -87,9 +87,9 @@
 
 /* Quote mark icon */
 .quote-mark {
-  font-family: 'Playfair Display', 'Georgia', serif;
+  font-family: var(--font-display);
   font-size: 80px;
-  color: #bfa895;
+  color: var(--sage-muted);
   line-height: 1;
   margin-top: -10px;
   margin-bottom: 10px;
@@ -101,9 +101,9 @@
 .testimonial-comment {
   font-size: 18px;
   line-height: 1.65;
-  color: #4a3e39;
+  color: var(--charcoal);
   font-style: italic;
-  font-family: 'Playfair Display', 'Georgia', serif;
+  font-family: var(--font-display);
   margin: 0 0 30px 0;
   letter-spacing: 0.2px;
 }
@@ -141,13 +141,13 @@
 .author-name {
   font-size: 16px;
   font-weight: 700;
-  color: #2c211e;
+  color: var(--burgundy);
   margin: 0;
 }
 
 .author-subtitle {
   font-size: 13px;
-  color: #8c7d78;
+  color: var(--muted-grey);
   margin: 2px 0 0 0;
 }
 
@@ -162,11 +162,11 @@
 }
 
 .review-star.filled {
-  color: #c98544; /* Premium gold/bronze color */
+  color: var(--burgundy);
 }
 
 .review-star.empty {
-  color: #e5dfd8;
+  color: var(--sage-light);
 }
 
 /* Slider indicators/dots */
@@ -180,7 +180,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 1px solid #bfa895;
+  border: 1px solid var(--sage-muted);
   background: transparent;
   cursor: pointer;
   padding: 0;
@@ -190,8 +190,8 @@
 .slider-dot.active {
   width: 28px;
   border-radius: 4px;
-  background: #c98544;
-  border-color: #c98544;
+  background: var(--burgundy);
+  border-color: var(--burgundy);
 }
 
 /* Delete review action button */
@@ -235,10 +235,10 @@
   height: 100%;
   background: linear-gradient(
     to right,
-    #FAF8F5 0%,
-    rgba(250, 248, 245, 0.95) 15%,
-    rgba(250, 248, 245, 0.7) 35%,
-    rgba(250, 248, 245, 0) 70%
+    #FAF8F2 0%,
+    rgba(250, 248, 242, 0.95) 15%,
+    rgba(250, 248, 242, 0.7) 35%,
+    rgba(250, 248, 242, 0) 70%
   );
   pointer-events: none;
 }
@@ -253,33 +253,33 @@
 /* Testimonial Form Card styling */
 .add-review-form-card {
   width: 100%;
-  background: white;
+  background: var(--ivory);
   border-radius: 20px;
   padding: 30px;
-  box-shadow: 0 10px 40px rgba(62, 50, 45, 0.04);
-  border: 1px solid #f3ebe1;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--sage-border);
   box-sizing: border-box;
 }
 
 .form-card-header {
-  border-bottom: 1px solid #f5ede6;
+  border-bottom: 1px solid var(--sage-border);
   padding-bottom: 12px;
   margin-bottom: 20px;
 }
 
 .form-card-header h3 {
-  font-family: 'Playfair Display', 'Georgia', serif;
+  font-family: var(--font-display);
   font-size: 19px;
   margin: 0;
-  color: #2c211e;
+  color: var(--burgundy);
   font-weight: 600;
   letter-spacing: 0.2px;
 }
 
 .review-success-msg {
-  background-color: #e6f4ea;
-  color: #137333;
-  border: 1px solid #c2e7cc;
+  background-color: var(--sage-light);
+  color: var(--charcoal);
+  border: 1px solid var(--sage-muted);
   padding: 12px 20px;
   border-radius: 8px;
   font-size: 14px;
@@ -304,22 +304,22 @@
 
 .review-submit-form label {
   font-size: 13px;
-  font-weight: 600;
-  color: #5c4e48;
+  font-weight: 700;
+  color: var(--charcoal);
 }
 
 .review-submit-form input,
 .review-submit-form select,
 .review-submit-form textarea {
   padding: 11px 13px;
-  border: 1px solid #ded6cd;
+  border: 1px solid var(--sage-muted);
   border-radius: 8px;
   font-size: 14px;
   font-family: inherit;
   box-sizing: border-box;
   width: 100%;
-  background: #fdfdfd;
-  color: #3e322d;
+  background: #ffffff;
+  color: var(--charcoal);
   transition: all 0.2s;
 }
 
@@ -330,28 +330,28 @@
 .review-submit-form input:focus,
 .review-submit-form select:focus,
 .review-submit-form textarea:focus {
-  border-color: #c98544;
+  border-color: var(--burgundy);
   outline: none;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(201, 133, 68, 0.08);
+  box-shadow: 0 0 0 3px rgba(116, 59, 70, 0.12);
 }
 
 .btn-submit-review {
-  background: #c98544;
-  color: white;
+  background: var(--burgundy);
+  color: var(--ivory);
   border: none;
   padding: 13px;
   border-radius: 8px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 14px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.25s;
   margin-top: 5px;
 }
 
 .btn-submit-review:hover {
-  background: #b57335;
-  box-shadow: 0 4px 15px rgba(201, 133, 68, 0.2);
+  background: var(--burgundy-dark);
+  box-shadow: var(--shadow-hover);
 }
 
 /* Responsive Styles */
@@ -390,9 +390,9 @@
   .image-shading-overlay {
     background: linear-gradient(
       to bottom,
-      rgba(250, 248, 245, 0) 30%,
-      rgba(250, 248, 245, 0.8) 75%,
-      #FAF8F5 100%
+      rgba(250, 248, 242, 0) 30%,
+      rgba(250, 248, 242, 0.82) 75%,
+      #FAF8F2 100%
     );
   }
 

@@ -3,7 +3,7 @@
   max-width: 1200px;
   margin: 0 auto;
   box-sizing: border-box;
-  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 /* Header style with left/right lines */
@@ -13,10 +13,10 @@
   text-align: center;
   width: 100%;
   margin-bottom: 45px;
-  font-family: 'Playfair Display', 'Georgia', serif;
-  font-size: 24px;
-  color: #3e322d;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--burgundy);
+  font-weight: 600;
   letter-spacing: 0.5px;
 }
 
@@ -24,7 +24,7 @@
 .material-heading::after {
   content: '';
   flex: 1;
-  border-bottom: 1px solid #e1d8cf;
+  border-bottom: 1px solid var(--sage-border);
 }
 
 .material-heading::before {
@@ -43,31 +43,32 @@
 }
 
 .material-card {
-  padding: 22px 25px;
-  background-color: #FAF8F5; /* Warm off-white card style */
-  border-radius: 12px; /* Curved edges */
-  border: 1px solid #f2ece4;
-  border-left: 5px solid #c98544; /* side stylish accent border */
-  box-shadow: 0 4px 15px rgba(62, 50, 45, 0.02);
+  padding: 22px 26px;
+  background-color: var(--ivory);
+  border-radius: 14px;
+  border: 1px solid var(--sage-border);
+  border-left: 5px solid var(--burgundy);
+  box-shadow: var(--shadow-soft);
   transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .material-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(201, 133, 68, 0.08);
-  border-color: #c98544;
+  box-shadow: var(--shadow-hover);
+  border-color: var(--burgundy);
 }
 
 .material-card h3 {
+  font-family: var(--font-display);
   margin-top: 0;
   margin-bottom: 8px;
-  color: #2c211e;
-  font-size: 18px;
+  color: var(--burgundy);
+  font-size: 19px;
   font-weight: 700;
 }
 
 .material-card p {
-  color: #8c7d78;
+  color: var(--charcoal);
   line-height: 1.65;
   margin-bottom: 0;
   font-size: 14px;

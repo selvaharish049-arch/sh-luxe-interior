@@ -181,28 +181,28 @@ Please confirm my order. Thank you!`;
       {createdOrder ? (
         <div className="checkout-box" style={{ textAlign: 'center', padding: '40px 20px' }}>
           <div style={{ fontSize: '48px', marginBottom: '16px' }}>🎉</div>
-          <h2 style={{ color: '#2e7d32', marginBottom: '8px' }}>Order Placed & Sent via WhatsApp!</h2>
-          <p style={{ color: '#555', marginBottom: '24px' }}>
+          <h2 style={{ color: 'var(--burgundy)', marginBottom: '8px' }}>Order Placed & Sent via WhatsApp!</h2>
+          <p style={{ color: 'var(--charcoal)', marginBottom: '24px' }}>
             Your custom order & reference photo have been saved to the database & sent to Admin WhatsApp (<strong>+91 6379183549</strong>).
           </p>
 
-          <div style={{ background: '#faf8f5', border: '2px dashed #c98544', padding: '20px', borderRadius: '12px', marginBottom: '28px' }}>
-            <span style={{ fontSize: '12px', fontWeight: '700', color: '#8c7d78', letterSpacing: '1px' }}>YOUR UNIQUE TRACKING CODE</span>
-            <h1 style={{ fontSize: '36px', color: '#1f1816', margin: '6px 0', fontFamily: 'Playfair Display, serif' }}>{createdOrder.orderId}</h1>
-            <p style={{ fontSize: '13px', color: '#5a4b44', margin: '4px 0 0 0' }}>PAN Card Registered: <strong>{createdOrder.panNumber}</strong></p>
-            <p style={{ fontSize: '13px', color: '#5a4b44', margin: 0 }}>Click below to track live status & project location stage.</p>
+          <div style={{ background: 'var(--cream-beige)', border: '2px dashed var(--burgundy)', padding: '20px', borderRadius: '12px', marginBottom: '28px' }}>
+            <span style={{ fontSize: '12px', fontWeight: '700', color: 'var(--muted-grey)', letterSpacing: '1px' }}>YOUR UNIQUE TRACKING CODE</span>
+            <h1 style={{ fontSize: '36px', color: 'var(--burgundy)', margin: '6px 0', fontFamily: 'var(--font-display)' }}>{createdOrder.orderId}</h1>
+            <p style={{ fontSize: '13px', color: 'var(--charcoal)', margin: '4px 0 0 0' }}>PAN Card Registered: <strong>{createdOrder.panNumber}</strong></p>
+            <p style={{ fontSize: '13px', color: 'var(--muted-grey)', margin: 0 }}>Click below to track live status & project location stage.</p>
           </div>
 
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button 
               onClick={() => navigate(`/track?id=${createdOrder.orderId}`)} 
-              style={{ background: '#c98544', color: '#fff', border: 'none', padding: '14px 28px', borderRadius: '30px', fontWeight: '600', fontSize: '15px', cursor: 'pointer' }}
+              style={{ background: 'var(--burgundy)', color: 'var(--ivory)', border: 'none', padding: '14px 28px', borderRadius: '30px', fontWeight: '700', fontSize: '15px', cursor: 'pointer' }}
             >
               📍 Track Order Location & Status 🚀
             </button>
             <button 
               onClick={() => navigate('/')} 
-              style={{ background: '#ffffff', color: '#3e322d', border: '1px solid #dcd4c8', padding: '14px 24px', borderRadius: '30px', fontWeight: '600', fontSize: '14px', cursor: 'pointer' }}
+              style={{ background: 'var(--sage-light)', color: 'var(--charcoal)', border: '1px solid var(--sage-muted)', padding: '14px 24px', borderRadius: '30px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}
             >
               Back to Home
             </button>
@@ -299,11 +299,11 @@ Please confirm my order. Thank you!`;
             </select>
 
             {/* Custom Reference Photo Upload Input (Below Payment Option) */}
-            <div style={{ margin: '18px 0', background: '#faf6f0', padding: '16px', borderRadius: '10px', border: '1px dashed #c98544' }}>
-              <label style={{ display: 'block', fontWeight: '700', color: '#2c211e', marginBottom: '4px', fontSize: '13.5px' }}>
+            <div style={{ margin: '18px 0', background: 'var(--cream-beige)', padding: '16px', borderRadius: '10px', border: '1px dashed var(--burgundy)' }}>
+              <label style={{ display: 'block', fontWeight: '700', color: 'var(--burgundy)', marginBottom: '4px', fontSize: '13.5px' }}>
                 📷 Upload Your Own Customized Design / Reference Photo
               </label>
-              <p style={{ fontSize: '12px', color: '#6e615a', margin: '0 0 10px 0' }}>
+              <p style={{ fontSize: '12px', color: 'var(--muted-grey)', margin: '0 0 10px 0' }}>
                 Upload your room photo, hand sketch, or custom design picture for our carpenters & designers.
               </p>
               <input 
@@ -314,8 +314,8 @@ Please confirm my order. Thank you!`;
               />
               {customPicPreview && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '12px' }}>
-                  <img src={customPicPreview} alt="Uploaded Reference" style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '6px', border: '2px solid #c98544' }} />
-                  <span style={{ color: '#2e7d32', fontWeight: '700', fontSize: '13px' }}>✓ Reference Photo Attached</span>
+                  <img src={customPicPreview} alt="Uploaded Reference" style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '6px', border: '2px solid var(--burgundy)' }} />
+                  <span style={{ color: 'var(--burgundy)', fontWeight: '700', fontSize: '13px' }}>✓ Reference Photo Attached</span>
                 </div>
               )}
             </div>

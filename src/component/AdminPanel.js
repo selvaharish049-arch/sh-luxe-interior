@@ -489,9 +489,9 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
             fontSize: '14px',
             fontWeight: '700',
             cursor: 'pointer',
-            background: activeTab === 'orders' ? '#c98544' : '#ffffff',
-            color: activeTab === 'orders' ? '#ffffff' : '#3e322d',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.06)'
+            background: activeTab === 'orders' ? 'var(--burgundy)' : 'var(--ivory)',
+            color: activeTab === 'orders' ? 'var(--ivory)' : 'var(--charcoal)',
+            boxShadow: 'var(--shadow-soft)'
           }}
         >
           📦 Customer Orders Database
@@ -506,9 +506,9 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
             fontSize: '14px',
             fontWeight: '700',
             cursor: 'pointer',
-            background: activeTab === 'customized' ? '#c98544' : '#ffffff',
-            color: activeTab === 'customized' ? '#ffffff' : '#3e322d',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.06)'
+            background: activeTab === 'customized' ? 'var(--burgundy)' : 'var(--ivory)',
+            color: activeTab === 'customized' ? 'var(--ivory)' : 'var(--charcoal)',
+            boxShadow: 'var(--shadow-soft)'
           }}
         >
           ✨ Core Customized Catalog
@@ -523,9 +523,9 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
             fontSize: '14px',
             fontWeight: '700',
             cursor: 'pointer',
-            background: activeTab === 'craftsmanship' ? '#c98544' : '#ffffff',
-            color: activeTab === 'craftsmanship' ? '#ffffff' : '#3e322d',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.06)'
+            background: activeTab === 'craftsmanship' ? 'var(--burgundy)' : 'var(--ivory)',
+            color: activeTab === 'craftsmanship' ? 'var(--ivory)' : 'var(--charcoal)',
+            boxShadow: 'var(--shadow-soft)'
           }}
         >
           🎨 Our Craftsmanship Catalog
@@ -540,9 +540,9 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
             fontSize: '14px',
             fontWeight: '700',
             cursor: 'pointer',
-            background: activeTab === 'categories' ? '#c98544' : '#ffffff',
-            color: activeTab === 'categories' ? '#ffffff' : '#3e322d',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.06)'
+            background: activeTab === 'categories' ? 'var(--burgundy)' : 'var(--ivory)',
+            color: activeTab === 'categories' ? 'var(--ivory)' : 'var(--charcoal)',
+            boxShadow: 'var(--shadow-soft)'
           }}
         >
           ➕ Craftsmanship Category Manager
@@ -632,7 +632,7 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
 
                 {catForm.imagePreview && (
                   <div style={{ marginTop: '10px' }}>
-                    <img src={catForm.imagePreview} alt="Category Preview" style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '8px', border: '2px solid #c98544' }} />
+                    <img src={catForm.imagePreview} alt="Category Preview" style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '8px', border: '2px solid var(--burgundy)' }} />
                   </div>
                 )}
               </div>
@@ -662,7 +662,7 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                 }).length;
 
                 return (
-                  <div key={cCat.slug} className="custom-item-row" style={{ borderLeft: '4px solid #c98544', padding: '12px', background: '#fff', borderRadius: '8px', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '12px', boxShadow: '0 2px 6px rgba(0,0,0,0.05)', flexWrap: 'wrap' }}>
+                  <div key={cCat.slug} className="custom-item-row" style={{ borderLeft: '4px solid var(--burgundy)', padding: '12px', background: 'var(--ivory)', borderRadius: '10px', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '12px', boxShadow: 'var(--shadow-soft)', flexWrap: 'wrap' }}>
                     <img 
                       src={cCat.img} 
                       alt={cCat.title} 
@@ -675,10 +675,10 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                     <div className="custom-item-info" style={{ flex: 1, minWidth: '160px' }}>
                       <h4 style={{ margin: '0 0 4px 0', fontSize: '15px' }}>{cCat.title} ✨</h4>
                       <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                        <span className="item-cat-badge" style={{ background: '#c98544', color: '#fff', padding: '2px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold' }}>
+                        <span className="item-cat-badge" style={{ background: 'var(--burgundy)', color: 'var(--ivory)', padding: '2px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold' }}>
                           CUSTOM CATEGORY ({cCat.slug})
                         </span>
-                        <span style={{ background: '#e2dad0', color: '#2c211e', padding: '2px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold' }}>
+                        <span style={{ background: 'var(--sage-light)', color: 'var(--charcoal)', padding: '2px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold' }}>
                           📦 {subCount} {subCount === 1 ? 'Sub-product' : 'Sub-products'}
                         </span>
                       </div>
@@ -691,14 +691,14 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                           setActiveTab('craftsmanship');
                           window.scrollTo({ top: 400, behavior: 'smooth' });
                         }}
-                        style={{ background: '#28a745', color: '#fff', border: 'none', borderRadius: '4px', padding: '6px 12px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}
+                        style={{ background: 'var(--sage-muted)', color: 'var(--ivory)', border: 'none', borderRadius: '6px', padding: '6px 12px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}
                       >
                         ➕ Add Sub-product
                       </button>
                       <button 
                         className="btn-delete-item"
                         onClick={() => handleDeleteCategory(cCat.slug)}
-                        style={{ background: '#dc3545', color: '#fff', border: 'none', borderRadius: '4px', padding: '6px 12px', cursor: 'pointer', fontSize: '12px' }}
+                        style={{ background: 'var(--burgundy-soft)', color: 'var(--burgundy)', border: '1px solid rgba(116, 59, 70, 0.3)', borderRadius: '6px', padding: '6px 12px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}
                         title="Remove Category"
                       >
                         🗑️ Delete
@@ -719,7 +719,7 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                 }).length;
 
                 return (
-                  <div key={bCat.slug} className="custom-item-row" style={{ padding: '12px', background: '#f9f9f9', borderRadius: '8px', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                  <div key={bCat.slug} className="custom-item-row" style={{ padding: '12px', background: 'var(--cream-beige)', borderRadius: '10px', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                     <img 
                       src={bCat.img} 
                       alt={bCat.title} 
@@ -730,12 +730,12 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                       }}
                     />
                     <div className="custom-item-info" style={{ flex: 1, minWidth: '160px' }}>
-                      <h4 style={{ margin: '0 0 4px 0', fontSize: '15px', color: '#333' }}>{bCat.title}</h4>
+                      <h4 style={{ margin: '0 0 4px 0', fontSize: '15px', color: 'var(--charcoal)' }}>{bCat.title}</h4>
                       <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                        <span className="item-cat-badge" style={{ background: '#888', color: '#fff', padding: '2px 8px', borderRadius: '4px', fontSize: '11px' }}>
+                        <span className="item-cat-badge" style={{ background: 'var(--sage-muted)', color: 'var(--ivory)', padding: '2px 8px', borderRadius: '4px', fontSize: '11px' }}>
                           BASE CATEGORY ({bCat.slug})
                         </span>
-                        <span style={{ background: '#e2dad0', color: '#2c211e', padding: '2px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold' }}>
+                        <span style={{ background: 'var(--sage-light)', color: 'var(--charcoal)', padding: '2px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold' }}>
                           📦 {subCount} {subCount === 1 ? 'Sub-product' : 'Sub-products'}
                         </span>
                       </div>
@@ -748,14 +748,14 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                           setActiveTab('craftsmanship');
                           window.scrollTo({ top: 400, behavior: 'smooth' });
                         }}
-                        style={{ background: '#28a745', color: '#fff', border: 'none', borderRadius: '4px', padding: '6px 12px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}
+                        style={{ background: 'var(--sage-muted)', color: 'var(--ivory)', border: 'none', borderRadius: '6px', padding: '6px 12px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}
                       >
                         ➕ Add Sub-product
                       </button>
                       <button 
                         className="btn-delete-item"
                         onClick={() => handleDeleteCategory(bCat.slug)}
-                        style={{ background: '#dc3545', color: '#fff', border: 'none', borderRadius: '4px', padding: '6px 12px', cursor: 'pointer', fontSize: '12px' }}
+                        style={{ background: 'var(--burgundy-soft)', color: 'var(--burgundy)', border: '1px solid rgba(116, 59, 70, 0.3)', borderRadius: '6px', padding: '6px 12px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}
                         title="Remove Category"
                       >
                         🗑️ Delete
@@ -929,8 +929,8 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                 {imageType === 'upload' ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                     {/* Image 1 */}
-                    <div style={{ background: '#faf6f0', border: '1px solid #e8decb', padding: '10px 12px', borderRadius: '8px' }}>
-                      <label style={{ fontSize: '13px', fontWeight: 'bold', color: '#3c312e', display: 'block', marginBottom: '4px' }}>
+                    <div style={{ background: 'var(--cream-beige)', border: '1px solid var(--sage-border)', padding: '10px 12px', borderRadius: '8px' }}>
+                      <label style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--charcoal)', display: 'block', marginBottom: '4px' }}>
                         📷 1st Image (Main Cover) *
                       </label>
                       <input 
@@ -941,14 +941,14 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                       />
                       {imagePreview && (
                         <div style={{ marginTop: '8px' }}>
-                          <img src={imagePreview} alt="Preview 1" style={{ width: '75px', height: '75px', objectFit: 'cover', borderRadius: '6px', border: '2px solid #c98544' }} />
+                          <img src={imagePreview} alt="Preview 1" style={{ width: '75px', height: '75px', objectFit: 'cover', borderRadius: '6px', border: '2px solid var(--burgundy)' }} />
                         </div>
                       )}
                     </div>
 
                     {/* Image 2 */}
-                    <div style={{ background: '#faf6f0', border: '1px solid #e8decb', padding: '10px 12px', borderRadius: '8px' }}>
-                      <label style={{ fontSize: '12px', fontWeight: 'bold', color: '#3c312e', display: 'block', marginBottom: '4px' }}>2nd Image (Gallery View 2)</label>
+                    <div style={{ background: 'var(--cream-beige)', border: '1px solid var(--sage-border)', padding: '10px 12px', borderRadius: '8px' }}>
+                      <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--charcoal)', display: 'block', marginBottom: '4px' }}>2nd Image (Gallery View 2)</label>
                       <input 
                         type="file" 
                         accept="image/*" 
@@ -956,14 +956,14 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                       />
                       {imagePreview2 && (
                         <div style={{ marginTop: '6px' }}>
-                          <img src={imagePreview2} alt="Preview 2" style={{ width: '75px', height: '75px', objectFit: 'cover', borderRadius: '6px', border: '2px solid #c98544' }} />
+                          <img src={imagePreview2} alt="Preview 2" style={{ width: '75px', height: '75px', objectFit: 'cover', borderRadius: '6px', border: '2px solid var(--burgundy)' }} />
                         </div>
                       )}
                     </div>
 
                     {/* Image 3 */}
-                    <div style={{ background: '#faf6f0', border: '1px solid #e8decb', padding: '10px 12px', borderRadius: '8px' }}>
-                      <label style={{ fontSize: '12px', fontWeight: 'bold', color: '#3c312e', display: 'block', marginBottom: '4px' }}>3rd Image (Gallery View 3)</label>
+                    <div style={{ background: 'var(--cream-beige)', border: '1px solid var(--sage-border)', padding: '10px 12px', borderRadius: '8px' }}>
+                      <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--charcoal)', display: 'block', marginBottom: '4px' }}>3rd Image (Gallery View 3)</label>
                       <input 
                         type="file" 
                         accept="image/*" 
@@ -971,7 +971,7 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                       />
                       {imagePreview3 && (
                         <div style={{ marginTop: '6px' }}>
-                          <img src={imagePreview3} alt="Preview 3" style={{ width: '75px', height: '75px', objectFit: 'cover', borderRadius: '6px', border: '2px solid #c98544' }} />
+                          <img src={imagePreview3} alt="Preview 3" style={{ width: '75px', height: '75px', objectFit: 'cover', borderRadius: '6px', border: '2px solid var(--burgundy)' }} />
                         </div>
                       )}
                     </div>
@@ -979,8 +979,8 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                     {/* Image 1 URL */}
-                    <div style={{ background: '#faf6f0', border: '1px solid #e8decb', padding: '10px 12px', borderRadius: '8px' }}>
-                      <label style={{ fontSize: '13px', fontWeight: 'bold', color: '#3c312e', display: 'block', marginBottom: '4px' }}>
+                    <div style={{ background: 'var(--cream-beige)', border: '1px solid var(--sage-border)', padding: '10px 12px', borderRadius: '8px' }}>
+                      <label style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--charcoal)', display: 'block', marginBottom: '4px' }}>
                         📷 1st Image URL (Main Cover) *
                       </label>
                       <input 
@@ -991,14 +991,14 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                       />
                       {imageUrl && (
                         <div style={{ marginTop: '8px' }}>
-                          <img src={imageUrl} alt="Preview 1" style={{ width: '75px', height: '75px', objectFit: 'cover', borderRadius: '6px', border: '2px solid #c98544' }} />
+                          <img src={imageUrl} alt="Preview 1" style={{ width: '75px', height: '75px', objectFit: 'cover', borderRadius: '6px', border: '2px solid var(--burgundy)' }} />
                         </div>
                       )}
                     </div>
 
                     {/* Image 2 URL */}
-                    <div style={{ background: '#faf6f0', border: '1px solid #e8decb', padding: '10px 12px', borderRadius: '8px' }}>
-                      <label style={{ fontSize: '12px', fontWeight: 'bold', color: '#3c312e', display: 'block', marginBottom: '4px' }}>2nd Image URL (Gallery View 2)</label>
+                    <div style={{ background: 'var(--cream-beige)', border: '1px solid var(--sage-border)', padding: '10px 12px', borderRadius: '8px' }}>
+                      <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--charcoal)', display: 'block', marginBottom: '4px' }}>2nd Image URL (Gallery View 2)</label>
                       <input 
                         type="text" 
                         placeholder="https://images.unsplash.com/..." 
@@ -1007,14 +1007,14 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                       />
                       {imageUrl2 && (
                         <div style={{ marginTop: '6px' }}>
-                          <img src={imageUrl2} alt="Preview 2" style={{ width: '75px', height: '75px', objectFit: 'cover', borderRadius: '6px', border: '2px solid #c98544' }} />
+                          <img src={imageUrl2} alt="Preview 2" style={{ width: '75px', height: '75px', objectFit: 'cover', borderRadius: '6px', border: '2px solid var(--burgundy)' }} />
                         </div>
                       )}
                     </div>
 
                     {/* Image 3 URL */}
-                    <div style={{ background: '#faf6f0', border: '1px solid #e8decb', padding: '10px 12px', borderRadius: '8px' }}>
-                      <label style={{ fontSize: '12px', fontWeight: 'bold', color: '#3c312e', display: 'block', marginBottom: '4px' }}>3rd Image URL (Gallery View 3)</label>
+                    <div style={{ background: 'var(--cream-beige)', border: '1px solid var(--sage-border)', padding: '10px 12px', borderRadius: '8px' }}>
+                      <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--charcoal)', display: 'block', marginBottom: '4px' }}>3rd Image URL (Gallery View 3)</label>
                       <input 
                         type="text" 
                         placeholder="https://images.unsplash.com/..." 
@@ -1023,7 +1023,7 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                       />
                       {imageUrl3 && (
                         <div style={{ marginTop: '6px' }}>
-                          <img src={imageUrl3} alt="Preview 3" style={{ width: '75px', height: '75px', objectFit: 'cover', borderRadius: '6px', border: '2px solid #c98544' }} />
+                          <img src={imageUrl3} alt="Preview 3" style={{ width: '75px', height: '75px', objectFit: 'cover', borderRadius: '6px', border: '2px solid var(--burgundy)' }} />
                         </div>
                       )}
                     </div>
@@ -1075,7 +1075,7 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                 </div>
               </div>
 
-              <button type="submit" className="btn-admin-submit" style={{ marginTop: '16px', background: editingProductId ? '#28a745' : undefined }}>
+              <button type="submit" className="btn-admin-submit" style={{ marginTop: '16px', background: editingProductId ? 'var(--sage-muted)' : undefined }}>
                 {editingProductId ? '💾 Save & Update Product' : `➕ Add Product to ${activeTab === 'customized' ? 'Core Customized Catalog' : 'Our Craftsmanship Catalog'}`}
               </button>
             </form>
@@ -1111,11 +1111,11 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                         type="button"
                         onClick={() => handleEditStart(item)}
                         style={{
-                          background: '#28a745',
-                          color: '#ffffff',
+                          background: 'var(--sage-muted)',
+                          color: 'var(--ivory)',
                           border: 'none',
                           padding: '6px 12px',
-                          borderRadius: '4px',
+                          borderRadius: '6px',
                           fontSize: '12px',
                           fontWeight: 'bold',
                           cursor: 'pointer'
@@ -1129,11 +1129,11 @@ Please review this solution and let us know if you'd like to proceed! Thank you.
                         className="btn-send-whatsapp-solution"
                         onClick={() => handleOpenSolutionModal(item)}
                         style={{
-                          background: '#25D366',
-                          color: '#ffffff',
+                          background: 'var(--burgundy)',
+                          color: 'var(--ivory)',
                           border: 'none',
                           padding: '6px 12px',
-                          borderRadius: '4px',
+                          borderRadius: '6px',
                           fontSize: '12px',
                           fontWeight: 'bold',
                           cursor: 'pointer'

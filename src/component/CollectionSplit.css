@@ -1,6 +1,6 @@
 .collection-split-wrapper {
-  background-color: #fdfcfb;
-  border-top: 1px solid #f2ece4;
+  background: linear-gradient(135deg, rgba(250, 248, 242, 0.78) 0%, rgba(220, 225, 213, 0.55) 100%);
+  border-top: 1px solid var(--sage-border);
   padding: 80px 40px;
   box-sizing: border-box;
   width: 100%;
@@ -22,10 +22,10 @@
 /* Curved Arch Image container */
 .collection-arch-img-box {
   width: 100%;
-  border-radius: 20px; /* Cozy curved edges for the image box */
+  border-radius: 20px;
   overflow: hidden;
-  border: 1px solid #f2ece4;
-  box-shadow: 0 10px 30px rgba(62, 50, 45, 0.05);
+  border: 1px solid var(--sage-border);
+  box-shadow: var(--shadow-soft);
 }
 
 .collection-arch-img-box img {
@@ -43,21 +43,21 @@
 }
 
 .collection-split-shipping {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
-  font-weight: 600;
-  color: #c98544;
+  font-weight: 700;
+  color: var(--burgundy);
   letter-spacing: 1.8px;
   text-transform: uppercase;
   margin: 0 0 15px 0;
 }
 
 .collection-split-heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display);
   font-size: 28px;
   line-height: 1.4;
-  color: #2c211e;
-  font-weight: 500;
+  color: var(--charcoal);
+  font-weight: 600;
   margin: 0 0 25px 0;
   letter-spacing: 0.2px;
 }
@@ -72,38 +72,38 @@
 }
 
 .collection-split-bullets li {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-size: 14.5px;
-  color: #5c4e48;
+  color: var(--charcoal);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .bullet-dot {
-  color: #c98544;
+  color: var(--burgundy);
   font-weight: bold;
 }
 
 .collection-split-learn-btn {
-  background: #FAF8F5;
-  border: 1px solid #3e322d;
-  color: #3e322d;
+  background: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  color: var(--ivory);
   padding: 12px 28px;
   border-radius: 8px;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
   letter-spacing: 0.5px;
 }
 
 .collection-split-learn-btn:hover {
-  background: #3e322d;
-  color: #fff;
-  box-shadow: 0 4px 15px rgba(62, 50, 45, 0.12);
-  transform: translateY(-1px);
+  background: var(--burgundy-dark);
+  color: var(--ivory);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
 }
 
 /* Mobile responsive columns */

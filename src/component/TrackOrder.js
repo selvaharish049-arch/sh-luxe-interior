@@ -299,8 +299,8 @@ const TrackOrder = ({ triggerLogin }) => {
 
           {/* User Account Specific Orders */}
           {userOrdersList.length > 0 && (
-            <div style={{ marginTop: '20px', background: '#faf6f0', border: '1px solid #e8decb', padding: '14px', borderRadius: '10px' }}>
-              <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#c98544', display: 'block', marginBottom: '8px' }}>
+            <div style={{ marginTop: '20px', background: 'var(--cream-beige)', border: '1px solid var(--sage-border)', padding: '14px', borderRadius: '10px' }}>
+              <span style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--burgundy)', display: 'block', marginBottom: '8px' }}>
                 📋 Your Account Orders & Consultations ({userOrdersList.length}):
               </span>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -313,9 +313,9 @@ const TrackOrder = ({ triggerLogin }) => {
                       performSearch(o.orderId, '');
                     }}
                     style={{
-                      background: orderData?.orderId === o.orderId ? '#c98544' : '#ffffff',
-                      color: orderData?.orderId === o.orderId ? '#ffffff' : '#3e322d',
-                      border: '1px solid #c98544',
+                      background: orderData?.orderId === o.orderId ? 'var(--burgundy)' : 'var(--ivory)',
+                      color: orderData?.orderId === o.orderId ? 'var(--ivory)' : 'var(--charcoal)',
+                      border: '1px solid var(--burgundy)',
                       padding: '6px 12px',
                       borderRadius: '20px',
                       fontSize: '12.5px',
@@ -448,22 +448,22 @@ const TrackOrder = ({ triggerLogin }) => {
           <div className="track-status-card track-details-card">
             {/* Live Notification Callout Banner */}
             <div style={{
-              background: 'linear-gradient(135deg, #fff9f2 0%, #fff4e5 100%)',
-              border: '2px solid #e09853',
+              background: 'linear-gradient(135deg, var(--cream-beige) 0%, var(--sage-light) 100%)',
+              border: '1.5px solid var(--burgundy)',
               borderRadius: '12px',
               padding: '16px 20px',
               marginBottom: '24px',
               display: 'flex',
               alignItems: 'flex-start',
               gap: '14px',
-              boxShadow: '0 4px 14px rgba(201, 133, 68, 0.15)'
+              boxShadow: 'var(--shadow-soft)'
             }}>
               <div style={{ fontSize: '28px', lineHeight: 1 }}>🔔</div>
               <div style={{ flex: 1 }}>
-                <h4 style={{ margin: '0 0 6px 0', fontSize: '16px', color: '#8c4b12', fontWeight: '700' }}>
+                <h4 style={{ margin: '0 0 6px 0', fontSize: '16px', color: 'var(--burgundy)', fontWeight: '700' }}>
                   Live Order Notification for {orderData.customerName} ({orderData.email || orderData.phone})
                 </h4>
-                <p style={{ margin: 0, fontSize: '14px', color: '#4a3828', lineHeight: '1.5' }}>
+                <p style={{ margin: 0, fontSize: '14px', color: 'var(--charcoal)', lineHeight: '1.5' }}>
                   Current Stage: <strong>Step {orderData.currentStep || 1} of 4 — {getStepTitle(orderData.currentStep || 1)}</strong>
                   {orderData.notes && <span><br/>📝 <em>Note from Admin:</em> "{orderData.notes}"</span>}
                 </p>
@@ -492,7 +492,7 @@ const TrackOrder = ({ triggerLogin }) => {
               </div>
               <div className="info-item">
                 <span className="info-label">PAN Card Number</span>
-                <strong className="info-value" style={{ color: '#c98544', fontWeight: 'bold' }}>🆔 {orderData.panNumber || 'Not provided'}</strong>
+                <strong className="info-value" style={{ color: 'var(--burgundy)', fontWeight: 'bold' }}>🆔 {orderData.panNumber || 'Not provided'}</strong>
               </div>
               <div className="info-item">
                 <span className="info-label">Payment Option</span>
@@ -500,7 +500,7 @@ const TrackOrder = ({ triggerLogin }) => {
               </div>
               <div className="info-item">
                 <span className="info-label">Total Amount</span>
-                <strong className="info-value" style={{ color: '#2e7d32' }}>{orderData.totalAmount || '₹0'}</strong>
+                <strong className="info-value" style={{ color: 'var(--burgundy)' }}>{orderData.totalAmount || '₹0'}</strong>
               </div>
               <div className="info-item">
                 <span className="info-label">Estimated Delivery</span>
@@ -515,11 +515,11 @@ const TrackOrder = ({ triggerLogin }) => {
             </div>
 
             {orderData.customPic && (
-              <div style={{ background: '#faf6f0', border: '1px dashed #c98544', padding: '16px', borderRadius: '10px', margin: '16px 0', display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <img src={orderData.customPic} alt="Customer Reference" style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '8px', border: '2px solid #c98544' }} />
+              <div style={{ background: 'var(--cream-beige)', border: '1px dashed var(--burgundy)', padding: '16px', borderRadius: '10px', margin: '16px 0', display: 'flex', alignItems: 'center', gap: '16px' }}>
+                <img src={orderData.customPic} alt="Customer Reference" style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '8px', border: '2px solid var(--burgundy)' }} />
                 <div>
-                  <h4 style={{ margin: '0 0 4px 0', color: '#1f1816', fontSize: '14px' }}>📷 Customer Reference Photo Attached</h4>
-                  <p style={{ margin: 0, fontSize: '12.5px', color: '#6e615a' }}>Uploaded design blueprint / custom room layout for technicians.</p>
+                  <h4 style={{ margin: '0 0 4px 0', color: 'var(--burgundy)', fontSize: '14px' }}>📷 Customer Reference Photo Attached</h4>
+                  <p style={{ margin: 0, fontSize: '12.5px', color: 'var(--muted-grey)' }}>Uploaded design blueprint / custom room layout for technicians.</p>
                 </div>
               </div>
             )}

@@ -3,7 +3,7 @@
   margin: 0 auto;
   padding: 60px 40px;
   box-sizing: border-box;
-  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 /* Header style with left/right lines */
@@ -19,7 +19,7 @@
 .services-header::after {
   content: '';
   flex: 1;
-  border-bottom: 1px solid #e1d8cf;
+  border-bottom: 1px solid var(--sage-border);
 }
 
 .services-header::before {
@@ -31,10 +31,10 @@
 }
 
 .services-header h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 24px;
-  color: #3e322d;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--burgundy);
+  font-weight: 600;
   margin: 0;
   letter-spacing: 0.5px;
 }
@@ -63,43 +63,46 @@
   top: 15%;
   height: 70%;
   width: 1px;
-  background-color: #ede7e1;
+  background-color: var(--sage-border);
 }
 
 /* Icon circles */
 .service-icon-circle {
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
-  border: 1px solid #dcd3ca;
+  border: 1.5px solid var(--sage-muted);
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #faf9f8;
+  background-color: var(--ivory);
   margin-bottom: 18px;
+  box-shadow: var(--shadow-soft);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .service-box:hover .service-icon-circle {
   transform: translateY(-3px);
-  border-color: #c98544;
-  background-color: #ffffff;
-  box-shadow: 0 6px 15px rgba(201, 133, 68, 0.08);
+  border-color: var(--burgundy);
+  background-color: var(--burgundy);
+  box-shadow: var(--shadow-hover);
 }
 
 .service-icon-circle svg {
+  stroke: var(--burgundy);
   transition: stroke 0.3s;
 }
 
 .service-box:hover .service-icon-circle svg {
-  stroke: #c98544;
+  stroke: var(--ivory);
 }
 
 /* Service Title styling */
 .service-title {
-  font-size: 15px;
-  font-weight: 500;
-  color: #5c4e48;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--charcoal);
   margin: 0;
   text-align: center;
   letter-spacing: 0.2px;
@@ -124,6 +127,6 @@
     width: 60px;
     left: 50%;
     transform: translateX(-50%);
-    background-color: #ede7e1;
+    background-color: var(--sage-border);
   }
 }

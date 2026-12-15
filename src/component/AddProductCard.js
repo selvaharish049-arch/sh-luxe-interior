@@ -133,8 +133,8 @@ const AddProductCard = ({ category, onProductAdded }) => {
         title={`Add new ${getCategoryLabel()} reference design`}
         style={{ cursor: 'pointer' }}
       >
-        <div className="product-img add-product-img-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#faf9f6', border: '2px dashed #c98544', borderRadius: '6px', height: '220px', marginBottom: '12px' }}>
-          <span style={{ fontSize: '32px', color: '#c98544' }}>➕</span>
+        <div className="product-img add-product-img-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--cream-beige)', border: '2px dashed var(--burgundy)', borderRadius: '8px', height: '220px', marginBottom: '12px' }}>
+          <span style={{ fontSize: '32px', color: 'var(--burgundy)' }}>➕</span>
         </div>
         <h3>Add Reference Design ({getCategoryLabel()})</h3>
         
@@ -152,7 +152,7 @@ const AddProductCard = ({ category, onProductAdded }) => {
         </div>
         
         <div className="button-group">
-          <button className="add-cart" style={{ width: '100%', backgroundColor: '#c98544', color: '#fff', border: 'none' }}>
+          <button className="add-cart" style={{ width: '100%', backgroundColor: 'var(--burgundy)', color: 'var(--ivory)', border: 'none' }}>
             ➕ Add Design
           </button>
         </div>

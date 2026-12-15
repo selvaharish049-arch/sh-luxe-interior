@@ -575,12 +575,13 @@ Please contact me to schedule our consultation. Thank you!`;
             className="consult-modal-card" 
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: '#ffffff',
+              background: 'var(--ivory)',
+              border: '1px solid var(--sage-border)',
               borderRadius: '16px',
               maxWidth: '480px',
               width: '100%',
               padding: '28px',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.3)',
+              boxShadow: '0 16px 40px rgba(52, 54, 48, 0.25)',
               position: 'relative'
             }}
           >
@@ -594,33 +595,33 @@ Please contact me to schedule our consultation. Thank you!`;
                 border: 'none',
                 fontSize: '24px',
                 cursor: 'pointer',
-                color: '#777'
+                color: 'var(--muted-grey)'
               }}
             >
               &times;
             </button>
 
-            <h2 style={{ margin: '0 0 4px 0', fontSize: '22px', color: '#2c211e', fontFamily: "'Playfair Display', serif" }}>
+            <h2 style={{ margin: '0 0 4px 0', fontSize: '22px', color: 'var(--burgundy)', fontFamily: 'var(--font-display)' }}>
               📅 Book a Design Consultation
             </h2>
-            <p style={{ margin: '0 0 14px 0', fontSize: '13px', color: '#6e615a', lineHeight: '1.4' }}>
+            <p style={{ margin: '0 0 14px 0', fontSize: '13px', color: 'var(--muted-grey)', lineHeight: '1.4' }}>
               Please provide your details below to schedule an expert interior design consultation for <strong>{product.name}</strong>.
             </p>
 
             {/* Generated Order ID & Product Details Banner */}
-            <div style={{ background: '#faf8f5', border: '1px dashed #c98544', padding: '12px 16px', borderRadius: '10px', marginBottom: '16px', textAlign: 'left' }}>
+            <div style={{ background: 'var(--cream-beige)', border: '1px dashed var(--burgundy)', padding: '12px 16px', borderRadius: '10px', marginBottom: '16px', textAlign: 'left' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '11px', fontWeight: '700', color: '#8c7d78', letterSpacing: '0.8px' }}>TRACKING ORDER ID</span>
-                <span style={{ fontSize: '14px', fontWeight: '800', color: '#c98544' }}>{modalOrderId || 'CON-1001'}</span>
+                <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--muted-grey)', letterSpacing: '0.8px' }}>TRACKING ORDER ID</span>
+                <span style={{ fontSize: '14px', fontWeight: '800', color: 'var(--burgundy)' }}>{modalOrderId || 'CON-1001'}</span>
               </div>
-              <div style={{ fontSize: '13.5px', color: '#1f1816', fontWeight: '700', marginTop: '4px' }}>
+              <div style={{ fontSize: '13.5px', color: 'var(--charcoal)', fontWeight: '700', marginTop: '4px' }}>
                 🛋️ Product: {product.name} ({product.price})
               </div>
             </div>
 
             <form onSubmit={handleConsultSubmit}>
               <div style={{ marginBottom: '12px' }}>
-                <label style={{ display: 'block', fontWeight: '700', fontSize: '12.5px', color: '#3e322d', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontWeight: '700', fontSize: '12.5px', color: 'var(--charcoal)', marginBottom: '4px' }}>
                   Full Name *
                 </label>
                 <input 
@@ -629,13 +630,13 @@ Please contact me to schedule our consultation. Thank you!`;
                   onChange={(e) => setConsultForm({ ...consultForm, name: e.target.value })}
                   placeholder="e.g. Ananya Sharma"
                   required
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid #dcd4c8', boxSizing: 'border-box', fontSize: '13.5px' }}
+                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid var(--sage-muted)', boxSizing: 'border-box', fontSize: '13.5px' }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontWeight: '700', fontSize: '12.5px', color: '#3e322d', marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontWeight: '700', fontSize: '12.5px', color: 'var(--charcoal)', marginBottom: '4px' }}>
                     Phone Number *
                   </label>
                   <input 
@@ -644,11 +645,11 @@ Please contact me to schedule our consultation. Thank you!`;
                     onChange={(e) => setConsultForm({ ...consultForm, phone: e.target.value })}
                     placeholder="+91 9876543210"
                     required
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid #dcd4c8', boxSizing: 'border-box', fontSize: '13.5px' }}
+                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid var(--sage-muted)', boxSizing: 'border-box', fontSize: '13.5px' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontWeight: '700', fontSize: '12.5px', color: '#3e322d', marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontWeight: '700', fontSize: '12.5px', color: 'var(--charcoal)', marginBottom: '4px' }}>
                     WhatsApp Number *
                   </label>
                   <input 
@@ -657,19 +658,19 @@ Please contact me to schedule our consultation. Thank you!`;
                     onChange={(e) => setConsultForm({ ...consultForm, whatsappNumber: e.target.value })}
                     placeholder="+91 9876543210"
                     required
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid #dcd4c8', boxSizing: 'border-box', fontSize: '13.5px' }}
+                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid var(--sage-muted)', boxSizing: 'border-box', fontSize: '13.5px' }}
                   />
                 </div>
               </div>
 
               <div style={{ marginBottom: '12px' }}>
-                <label style={{ display: 'block', fontWeight: '700', fontSize: '12.5px', color: '#3e322d', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontWeight: '700', fontSize: '12.5px', color: 'var(--charcoal)', marginBottom: '4px' }}>
                   Payment Option *
                 </label>
                 <select
                   value={consultForm.paymentMode}
                   onChange={(e) => setConsultForm({ ...consultForm, paymentMode: e.target.value })}
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid #dcd4c8', boxSizing: 'border-box', fontSize: '13.5px' }}
+                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid var(--sage-muted)', boxSizing: 'border-box', fontSize: '13.5px' }}
                 >
                   <option value="Cash on Delivery">Cash on Delivery / Pay on Site</option>
                   <option value="Online Payment">Online Payment (UPI / Card)</option>
@@ -679,7 +680,7 @@ Please contact me to schedule our consultation. Thank you!`;
               </div>
 
               <div style={{ marginBottom: '12px' }}>
-                <label style={{ display: 'block', fontWeight: '700', fontSize: '12.5px', color: '#3e322d', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontWeight: '700', fontSize: '12.5px', color: 'var(--charcoal)', marginBottom: '4px' }}>
                   Site / Delivery Address *
                 </label>
                 <textarea 
@@ -688,12 +689,12 @@ Please contact me to schedule our consultation. Thank you!`;
                   placeholder="Full Delivery Address, City, State, PIN..."
                   rows="2"
                   required
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid #dcd4c8', boxSizing: 'border-box', fontSize: '13px' }}
+                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid var(--sage-muted)', boxSizing: 'border-box', fontSize: '13px' }}
                 />
               </div>
 
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontWeight: '700', fontSize: '12.5px', color: '#3e322d', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontWeight: '700', fontSize: '12.5px', color: 'var(--charcoal)', marginBottom: '4px' }}>
                   Preferred Date & Special Requirements
                 </label>
                 <textarea 
@@ -701,7 +702,7 @@ Please contact me to schedule our consultation. Thank you!`;
                   onChange={(e) => setConsultForm({ ...consultForm, notes: e.target.value })}
                   placeholder="Mention preferred site visit date, room measurements, or special requests..."
                   rows="2"
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid #dcd4c8', boxSizing: 'border-box', fontSize: '13px' }}
+                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid var(--sage-muted)', boxSizing: 'border-box', fontSize: '13px' }}
                 />
               </div>
 
@@ -709,8 +710,8 @@ Please contact me to schedule our consultation. Thank you!`;
                 <button 
                   type="submit"
                   style={{
-                    background: '#25d366',
-                    color: '#ffffff',
+                    background: 'var(--burgundy)',
+                    color: 'var(--ivory)',
                     border: 'none',
                     borderRadius: '8px',
                     padding: '12px 20px',
@@ -726,9 +727,9 @@ Please contact me to schedule our consultation. Thank you!`;
                   type="button"
                   onClick={() => setShowConsultModal(false)}
                   style={{
-                    background: '#e0e0e0',
-                    color: '#333333',
-                    border: 'none',
+                    background: 'var(--sage-light)',
+                    color: 'var(--charcoal)',
+                    border: '1px solid var(--sage-muted)',
                     borderRadius: '8px',
                     padding: '12px 18px',
                     fontWeight: '600',
@@ -775,10 +776,11 @@ Please contact me to schedule our consultation. Thank you!`;
               maxWidth: '850px',
               width: '92%',
               maxHeight: '90vh',
-              background: '#ffffff',
+              background: 'var(--ivory)',
+              border: '1px solid var(--sage-border)',
               borderRadius: '18px',
               padding: '24px',
-              boxShadow: '0 25px 60px rgba(0,0,0,0.6)',
+              boxShadow: '0 25px 60px rgba(52, 54, 48, 0.45)',
               textAlign: 'center',
               display: 'flex',
               flexDirection: 'column',
@@ -793,8 +795,8 @@ Please contact me to schedule our consultation. Thank you!`;
                 position: 'absolute',
                 top: '14px',
                 right: '16px',
-                background: '#3c312e',
-                color: '#ffffff',
+                background: 'var(--burgundy)',
+                color: 'var(--ivory)',
                 border: 'none',
                 borderRadius: '50%',
                 width: '38px',
@@ -819,8 +821,8 @@ Please contact me to schedule our consultation. Thank you!`;
                 style={{
                   position: 'absolute',
                   left: '10px',
-                  background: 'rgba(60, 49, 46, 0.75)',
-                  color: '#ffffff',
+                  background: 'rgba(116, 59, 70, 0.85)',
+                  color: 'var(--ivory)',
                   border: 'none',
                   borderRadius: '50%',
                   width: '42px',
@@ -856,8 +858,8 @@ Please contact me to schedule our consultation. Thank you!`;
                 style={{
                   position: 'absolute',
                   right: '10px',
-                  background: 'rgba(60, 49, 46, 0.75)',
-                  color: '#ffffff',
+                  background: 'rgba(116, 59, 70, 0.85)',
+                  color: 'var(--ivory)',
                   border: 'none',
                   borderRadius: '50%',
                   width: '42px',
@@ -890,7 +892,7 @@ Please contact me to schedule our consultation. Thank you!`;
                     objectFit: 'cover',
                     borderRadius: '8px',
                     cursor: 'pointer',
-                    border: activeImgIndex === idx ? '3px solid #c98544' : '1px solid #ddd',
+                    border: activeImgIndex === idx ? '3px solid var(--burgundy)' : '1px solid var(--sage-muted)',
                     opacity: activeImgIndex === idx ? 1 : 0.5,
                     transition: 'all 0.2s ease',
                     transform: activeImgIndex === idx ? 'scale(1.08)' : 'scale(1)'
@@ -899,10 +901,10 @@ Please contact me to schedule our consultation. Thank you!`;
               ))}
             </div>
 
-            <div style={{ marginTop: '12px', fontSize: '18px', fontWeight: '700', color: '#1f1816', fontFamily: "'Playfair Display', serif" }}>
+            <div style={{ marginTop: '12px', fontSize: '18px', fontWeight: '700', color: 'var(--burgundy)', fontFamily: 'var(--font-display)' }}>
               {product.name} (View {activeImgIndex + 1} of {productImages.length})
             </div>
-            <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#7a6b65' }}>
+            <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: 'var(--muted-grey)' }}>
               Touch background, ✕ button, or use ‹ › arrows to navigate images
             </p>
           </div>

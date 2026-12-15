@@ -34,12 +34,11 @@
   left: 0;
   right: 0;
   bottom: 0;
-  /* Softer, transparent gradient for maximum image brightness */
   background: linear-gradient(
     180deg, 
-    rgba(15, 12, 11, 0.15) 0%, 
-    rgba(15, 12, 11, 0.3) 60%,
-    rgba(15, 12, 11, 0.4) 100%
+    rgba(52, 54, 48, 0.18) 0%, 
+    rgba(52, 54, 48, 0.34) 60%,
+    rgba(52, 54, 48, 0.48) 100%
   );
   display: flex;
   align-items: center;
@@ -62,7 +61,7 @@
 
 .img-banner-content {
   max-width: 760px;
-  color: #ffffff;
+  color: var(--ivory);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -86,66 +85,66 @@
 /* Tag / Badge */
 .img-banner-tag {
   display: inline-block;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
   font-weight: 700;
-  color: #ffffff;
-  background: rgba(44, 33, 30, 0.45);
+  color: var(--ivory);
+  background: rgba(116, 59, 70, 0.72);
   backdrop-filter: blur(10px);
   padding: 6px 16px;
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(250, 248, 242, 0.45);
   margin-bottom: 16px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 4px rgba(52, 54, 48, 0.4);
 }
 
 /* Main Title */
 .img-banner-title {
-  font-family: 'Playfair Display', 'Georgia', serif;
+  font-family: var(--font-display);
   font-size: 38px;
   font-weight: 600;
   line-height: 1.2;
   margin: 0 0 16px 0;
   letter-spacing: 0.5px;
-  color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  color: var(--ivory);
+  text-shadow: 0 2px 10px rgba(52, 54, 48, 0.5);
 }
 
 /* Description */
 .img-banner-description {
-  font-family: 'Outfit', 'Inter', sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.6;
-  color: #f7f3ee;
+  color: var(--cream-beige);
   margin: 0 0 24px 0;
   max-width: 580px;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 6px rgba(52, 54, 48, 0.4);
 }
 
 /* Action Button */
 .img-banner-btn {
-  background: #ffffff;
-  color: #2c211e;
-  border: none;
+  background: var(--burgundy);
+  color: var(--ivory);
+  border: 1px solid rgba(250, 248, 242, 0.35);
   border-radius: 30px;
   padding: 13px 32px;
-  font-family: 'Outfit', 'Inter', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 15px rgba(52, 54, 48, 0.25);
 }
 
 .img-banner-btn:hover {
-  background: #2c211e;
-  color: #ffffff;
+  background: var(--ivory);
+  color: var(--burgundy);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 20px rgba(52, 54, 48, 0.35);
 }
 
 /* Type Specific Variant Overrides */

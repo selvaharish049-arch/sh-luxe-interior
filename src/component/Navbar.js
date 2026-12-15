@@ -171,7 +171,7 @@ const Navbar = ({ isLoggedIn, setIsLoggedIn, userRole, currentUser, onLogout, on
         <div className="logo" onClick={() => navigate('/')}>
           <div className="logo-brand">
             <div className="logo-chair-icon" style={{ display: 'flex', alignItems: 'center' }}>
-              <svg width="28" height="28" viewBox="0 0 100 100" fill="none" stroke="#1f1816" strokeWidth="8.5" strokeLinecap="square" strokeLinejoin="miter">
+              <svg width="28" height="28" viewBox="0 0 100 100" fill="none" stroke="#743B46" strokeWidth="8.5" strokeLinecap="square" strokeLinejoin="miter">
                 <line x1="78" y1="8" x2="52" y2="60" />
                 <line x1="26" y1="60" x2="64" y2="60" />
                 <line x1="26" y1="60" x2="16" y2="92" />

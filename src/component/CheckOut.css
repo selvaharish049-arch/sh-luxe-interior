@@ -1,27 +1,96 @@
 .checkout-container {
   display: flex;
   justify-content: center;
-  padding: 20px;
-  background-color: #f9f9f9;
+  padding: 36px 20px 60px 20px;
+  background-color: transparent;
 }
 
 .checkout-box {
-  background: white;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background: var(--ivory);
+  border: 1px solid var(--sage-border);
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
   width: 100%;
-  max-width: 450px;
+  max-width: 520px;
 }
 
-.order-form label { display: block; margin-top: 15px; font-weight: bold; }
-.order-form input, .order-form select, .order-form textarea {
-  width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px;
+.checkout-box h2 {
+  font-family: var(--font-display);
+  color: var(--burgundy);
+  margin-bottom: 8px;
 }
 
-.price-quantity { display: flex; gap: 10px; }
-.total-box { background: #e7f3ff; padding: 15px; margin-top: 20px; font-weight: bold; border-radius: 5px; }
+.checkout-box .sub-text {
+  color: var(--muted-grey);
+  font-size: 13.5px;
+  margin-bottom: 16px;
+}
+
+.order-form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 700;
+  color: var(--charcoal);
+  font-size: 13px;
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 5px;
+  border: 1px solid var(--sage-muted);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--charcoal);
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.order-form input:focus,
+.order-form select:focus,
+.order-form textarea:focus {
+  border-color: var(--burgundy);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(116, 59, 70, 0.12);
+}
+
+.price-quantity {
+  display: flex;
+  gap: 12px;
+}
+
+.price-quantity > div {
+  flex: 1;
+}
+
+.total-box {
+  background: var(--sage-light);
+  border: 1px solid var(--sage-muted);
+  color: var(--burgundy);
+  padding: 14px 16px;
+  margin-top: 20px;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
 .submit-btn {
-  width: 100%; padding: 12px; background: #6c5ce7; color: white; border: none;
-  margin-top: 20px; cursor: pointer; border-radius: 5px; font-size: 16px;
+  width: 100%;
+  padding: 13px;
+  background: var(--burgundy);
+  color: var(--ivory);
+  border: none;
+  margin-top: 20px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.submit-btn:hover {
+  background: var(--burgundy-dark);
+  box-shadow: var(--shadow-hover);
 }

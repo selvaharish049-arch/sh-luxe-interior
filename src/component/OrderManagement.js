@@ -364,17 +364,17 @@ Thank you for choosing Luxe Interior! Please reply if you have any questions.`;
                       {ord.address && <div style={{ fontSize: '11.5px', color: '#666', fontStyle: 'italic', maxWidth: '180px' }}>📍 {ord.address}</div>}
                     </td>
                     <td>
-                      <strong style={{ color: '#c98544', fontSize: '13px' }}>🆔 {ord.panNumber || 'N/A'}</strong>
+                      <strong style={{ color: 'var(--burgundy)', fontSize: '13px' }}>🆔 {ord.panNumber || 'N/A'}</strong>
                     </td>
                     <td>
                       <span className="table-project-pill">{ord.projectType}</span>
-                      {ord.notes && <div style={{ fontSize: '11.5px', color: '#777', marginTop: '4px' }}>{ord.notes}</div>}
+                      {ord.notes && <div style={{ fontSize: '11.5px', color: 'var(--muted-grey)', marginTop: '4px' }}>{ord.notes}</div>}
                       {ord.customPic && (
                         <div style={{ marginTop: '6px' }}>
                           <a href={ord.customPic} target="_blank" rel="noreferrer">
-                            <img src={ord.customPic} alt="Customer Reference" style={{ width: '60px', height: '60px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #c98544' }} />
+                            <img src={ord.customPic} alt="Customer Reference" style={{ width: '60px', height: '60px', objectFit: 'cover', borderRadius: '6px', border: '1px solid var(--burgundy)' }} />
                           </a>
-                          <div style={{ fontSize: '10.5px', color: '#c98544', fontWeight: 'bold' }}>📷 Photo Attached</div>
+                          <div style={{ fontSize: '10.5px', color: 'var(--burgundy)', fontWeight: 'bold' }}>📷 Photo Attached</div>
                         </div>
                       )}
                     </td>
@@ -392,11 +392,11 @@ Thank you for choosing Luxe Interior! Please reply if you have any questions.`;
                         className="btn-action-whatsapp"
                         onClick={() => handleWhatsAppReply(ord)}
                         style={{
-                          background: '#25D366',
-                          color: '#ffffff',
+                          background: 'var(--sage-muted)',
+                          color: 'var(--ivory)',
                           border: 'none',
                           padding: '6px 12px',
-                          borderRadius: '4px',
+                          borderRadius: '6px',
                           fontSize: '12px',
                           fontWeight: 'bold',
                           cursor: 'pointer',

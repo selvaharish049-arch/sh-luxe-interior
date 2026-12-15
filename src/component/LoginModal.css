@@ -6,7 +6,7 @@
   left: 0; 
   right: 0; 
   bottom: 0;
-  background: rgba(15, 12, 11, 0.7);
+  background: rgba(52, 54, 48, 0.68);
   backdrop-filter: blur(6px);
   display: flex;
   justify-content: center;
@@ -16,15 +16,15 @@
 }
 
 .amazon-login-card {
-  background: #ffffff;
+  background: var(--ivory);
   padding: 32px;
   border-radius: 16px;
   width: 100%;
-  max-width: 380px;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+  max-width: 390px;
+  box-shadow: 0 18px 45px rgba(52, 54, 48, 0.25);
   position: relative;
-  border: 1px solid #ddd;
-  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  border: 1px solid var(--sage-border);
+  font-family: var(--font-sans);
 }
 
 .close-btn {
@@ -34,51 +34,52 @@
   cursor: pointer;
   font-size: 26px;
   line-height: 1;
-  color: #777;
+  color: var(--muted-grey);
   transition: color 0.2s;
 }
 
 .close-btn:hover {
-  color: #111;
+  color: var(--burgundy);
 }
 
-/* Amazon Brand Header */
+/* Brand Header */
 .amazon-brand-logo {
   text-align: center;
   margin-bottom: 16px;
 }
 
 .brand-luxe {
-  font-family: 'Playfair Display', serif;
-  font-size: 24px;
-  font-weight: 900;
-  color: #111111;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--burgundy);
   letter-spacing: 2px;
 }
 
 .brand-sub {
   font-size: 11px;
   letter-spacing: 3px;
-  color: #c98544;
+  color: var(--sage-muted);
   font-weight: 700;
   margin-left: 6px;
 }
 
 .amazon-signin-title {
+  font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 600;
-  color: #111111;
+  font-weight: 700;
+  color: var(--charcoal);
   margin: 0 0 16px 0;
 }
 
 /* Tabs */
 .amazon-tabs {
   display: flex;
-  background: #f3f3f3;
+  background: var(--cream-beige);
   padding: 4px;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-bottom: 20px;
-  border: 1px solid #e7e7e7;
+  border: 1px solid var(--sage-border);
 }
 
 .amazon-tabs .tab-btn {
@@ -87,17 +88,17 @@
   background: none;
   padding: 8px;
   font-size: 13px;
-  font-weight: 600;
-  border-radius: 6px;
+  font-weight: 700;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s;
-  color: #555555;
+  color: var(--muted-grey);
 }
 
 .amazon-tabs .tab-btn.active {
-  background: #ffffff;
-  color: #111111;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  background: var(--burgundy);
+  color: var(--ivory);
+  box-shadow: 0 2px 6px rgba(116, 59, 70, 0.24);
 }
 
 .amazon-login-form {
@@ -109,17 +110,18 @@
 .amazon-input-label {
   font-size: 13px;
   font-weight: 700;
-  color: #111111;
+  color: var(--charcoal);
   margin-bottom: -4px;
 }
 
 .amazon-login-form input {
   padding: 10px 12px;
-  border: 1px solid #888888;
-  border-radius: 4px;
+  border: 1px solid var(--sage-muted);
+  border-radius: 8px;
   font-size: 14px;
   transition: all 0.2s;
   background: #ffffff;
+  color: var(--charcoal);
 }
 
 .amazon-login-form input:-webkit-autofill,
@@ -127,50 +129,52 @@
 .amazon-login-form input:-webkit-autofill:focus,
 .amazon-login-form input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 30px #ffffff inset !important;
-  -webkit-text-fill-color: #111111 !important;
+  -webkit-text-fill-color: var(--charcoal) !important;
   transition: background-color 5000s ease-in-out 0s;
 }
 
 .amazon-login-form input:focus {
-  border-color: #e77600;
-  box-shadow: 0 0 3px 2px rgba(228, 121, 17, 0.4);
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 3px rgba(116, 59, 70, 0.14);
   outline: none;
 }
 
-/* Amazon Yellow Button */
+/* Primary Button */
 .amazon-btn-primary {
   margin-top: 8px;
-  padding: 11px;
-  background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
-  border: 1px solid #a88734;
-  border-radius: 4px;
-  color: #111111;
-  font-weight: 600;
+  padding: 12px;
+  background: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  border-radius: 8px;
+  color: var(--ivory);
+  font-weight: 700;
   font-size: 14px;
   cursor: pointer;
-  box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset;
-  transition: all 0.2s;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.25s;
 }
 
 .amazon-btn-primary:hover {
-  background: linear-gradient(to bottom, #f5d78e, #eeb933);
+  background: var(--burgundy-dark);
+  box-shadow: var(--shadow-hover);
 }
 
 .amazon-terms-text {
   font-size: 11.5px;
-  color: #555555;
+  color: var(--muted-grey);
   line-height: 1.4;
   margin: 16px 0;
 }
 
 .amazon-terms-text span {
-  color: #0066c0;
+  color: var(--burgundy);
   cursor: pointer;
+  font-weight: 600;
 }
 
 .amazon-terms-text span:hover {
   text-decoration: underline;
-  color: #c45500;
+  color: var(--burgundy-dark);
 }
 
 .amazon-divider {
@@ -185,39 +189,39 @@
   top: 50%;
   left: 0;
   right: 0;
-  border-top: 1px solid #e7e7e7;
+  border-top: 1px solid var(--sage-border);
   z-index: 1;
 }
 
 .amazon-divider span {
   position: relative;
   z-index: 2;
-  background: #ffffff;
+  background: var(--ivory);
   padding: 0 10px;
   font-size: 12px;
-  color: #767676;
+  color: var(--muted-grey);
 }
 
 .amazon-btn-secondary {
   width: 100%;
-  padding: 9px;
-  background: linear-gradient(to bottom, #f7f8fa, #e7e9ec);
-  border: 1px solid #adb1b8;
-  border-radius: 4px;
+  padding: 10px;
+  background: var(--sage-light);
+  border: 1px solid var(--sage-muted);
+  border-radius: 8px;
   font-size: 12.5px;
-  font-weight: 600;
-  color: #111111;
+  font-weight: 700;
+  color: var(--charcoal);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .amazon-btn-secondary:hover {
-  background: linear-gradient(to bottom, #e7e9ec, #dfdbe2);
+  background: var(--sage-muted);
+  color: var(--ivory);
 }
 
-
 .login-submit-btn:hover {
-  background-color: #b57335;
+  background-color: var(--burgundy-dark);
 }
 
 /* Disable MS Edge, Chrome, and Webkit password reveal eye buttons & autofill popups */

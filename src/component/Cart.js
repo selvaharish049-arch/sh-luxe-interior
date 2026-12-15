@@ -286,7 +286,7 @@ Please confirm my cart order. Thank you!`;
                       style={{ textTransform: 'uppercase' }}
                       required 
                     />
-                    {panError && <span style={{ color: '#d32f2f', fontSize: '11px', fontWeight: 'bold' }}>⚠️ {panError}</span>}
+                    {panError && <span style={{ color: 'var(--burgundy)', fontSize: '11px', fontWeight: 'bold' }}>⚠️ {panError}</span>}
                   </div>
 
                   <div className="form-group">

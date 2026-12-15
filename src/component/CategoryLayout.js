@@ -57,10 +57,10 @@ const CategoryLayout = ({ category, isLoggedIn, userRole, addToCart, triggerLogi
 
       {/* 2. Products Grid List */}
       <div className="product-page-container">
-        <p className="collection-grid-sub" style={{ textAlign: 'center', marginTop: '20px', letterSpacing: '2px', textTransform: 'uppercase', color: '#c98544', fontWeight: '700', fontSize: '11.5px' }}>
+        <p className="collection-grid-sub" style={{ textAlign: 'center', marginTop: '20px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--burgundy)', fontWeight: '700', fontSize: '11.5px' }}>
           INSPIRATION & REFERENCE DESIGNS
         </p>
-        <h2 className="collection-grid-title" style={{ textAlign: 'center', marginBottom: '14px', fontFamily: "'Playfair Display', serif", fontSize: '32px', color: '#3e322d', fontWeight: '500' }}>
+        <h2 className="collection-grid-title" style={{ textAlign: 'center', marginBottom: '14px', fontFamily: 'var(--font-display)', fontSize: '32px', color: 'var(--charcoal)', fontWeight: '600' }}>
           Customized Interior Space Collections
         </h2>
 
@@ -68,14 +68,14 @@ const CategoryLayout = ({ category, isLoggedIn, userRole, addToCart, triggerLogi
         <div style={{
           maxWidth: '860px',
           margin: '0 auto 36px auto',
-          background: '#faf6f0',
-          border: '1px solid #e8decb',
-          borderRadius: '12px',
+          background: 'var(--ivory)',
+          border: '1px solid var(--sage-border)',
+          borderRadius: '14px',
           padding: '18px 24px',
           textAlign: 'center',
-          boxShadow: '0 4px 15px rgba(0, 0, 0, 0.03)'
+          boxShadow: 'var(--shadow-soft)'
         }}>
-          <p style={{ margin: 0, fontSize: '14px', lineHeight: '1.6', color: '#5c4e48' }}>
+          <p style={{ margin: 0, fontSize: '14px', lineHeight: '1.6', color: 'var(--charcoal)' }}>
             💡 <strong>Love any of these interior designs?</strong> We can create a similar look specifically for your home. Every design is customized according to your home space, layout, style, colour preferences, storage requirements, materials, and budget.
           </p>
         </div>
@@ -86,7 +86,7 @@ const CategoryLayout = ({ category, isLoggedIn, userRole, addToCart, triggerLogi
           </div>
         ) : products.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '40px 0' }}>
-            <p style={{ color: '#8c7d78' }}>No reference designs found in this category.</p>
+            <p style={{ color: 'var(--muted-grey)' }}>No reference designs found in this category.</p>
           </div>
         ) : (
           <div className="product-grid">
@@ -106,11 +106,11 @@ const CategoryLayout = ({ category, isLoggedIn, userRole, addToCart, triggerLogi
                       top: '10px', 
                       right: '10px', 
                       zIndex: 10, 
-                      background: '#e53935', 
-                      color: '#fff', 
+                      background: 'var(--burgundy)', 
+                      color: 'var(--ivory)', 
                       border: 'none', 
                       padding: '6px 12px', 
-                      borderRadius: '4px', 
+                      borderRadius: '6px', 
                       fontWeight: 'bold', 
                       fontSize: '11px', 
                       cursor: 'pointer' 
@@ -126,8 +126,8 @@ const CategoryLayout = ({ category, isLoggedIn, userRole, addToCart, triggerLogi
                   const priceInfo = getPriceDetails(item.price, item);
                   return (
                     <div className="product-card-price-row">
-                      <span className="product-card-current-price" style={{ fontSize: '13px', color: '#7a6b65' }}>
-                        Est. Budget: <strong style={{ color: '#3e322d', fontSize: '15px' }}>{priceInfo.price}</strong>
+                      <span className="product-card-current-price" style={{ fontSize: '13px', color: 'var(--muted-grey)' }}>
+                        Est. Budget: <strong style={{ color: 'var(--burgundy)', fontSize: '15px' }}>{priceInfo.price}</strong>
                       </span>
                     </div>
                   );
@@ -141,7 +141,7 @@ const CategoryLayout = ({ category, isLoggedIn, userRole, addToCart, triggerLogi
                       e.stopPropagation();
                       setSelectedProduct(item);
                     }}
-                    style={{ background: '#3e322d', color: '#fff', flex: 1, fontSize: '12px', padding: '9px 8px', borderRadius: '6px' }}
+                    style={{ background: 'var(--sage-light)', color: 'var(--charcoal)', border: '1px solid var(--sage-muted)', flex: 1, fontSize: '12px', padding: '9px 8px', borderRadius: '8px' }}
                   >
                     ✨ Customize
                   </button>
@@ -152,7 +152,7 @@ const CategoryLayout = ({ category, isLoggedIn, userRole, addToCart, triggerLogi
                       e.stopPropagation();
                       setSelectedProduct(item);
                     }}
-                    style={{ background: '#c98544', color: '#fff', flex: 1, fontSize: '12px', padding: '9px 8px', borderRadius: '6px', fontWeight: 'bold' }}
+                    style={{ background: 'var(--burgundy)', color: 'var(--ivory)', border: 'none', flex: 1, fontSize: '12px', padding: '9px 8px', borderRadius: '8px', fontWeight: 'bold' }}
                   >
                     📅 Book Consult
                   </button>

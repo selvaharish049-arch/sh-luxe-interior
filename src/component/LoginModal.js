@@ -112,7 +112,7 @@ const LoginModal = ({ onClose, setIsLoggedIn, setUserRole, setCurrentUser }) => 
       if (activeTab === 'admin') {
         // STRICT ADMIN LOGIN ONLY ON ADMIN TAB
         const isSystemAdmin = (inputUser === 'karthi' || inputUser === 'karthi@gmail.com') && 
-                              (inputPass === 'karthi123' || inputPass === 'karthi@123');
+                              inputPass === 'visnex';
 
         if (isSystemAdmin) {
           setIsLoggedIn(true);

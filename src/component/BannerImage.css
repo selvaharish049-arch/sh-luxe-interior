@@ -27,57 +27,57 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: rgba(15, 12, 11, 0.22); /* soft transparent overlay tint */
+  background: rgba(52, 54, 48, 0.28);
   text-align: center;
   padding: 20px;
   box-sizing: border-box;
 }
 
 .category-banner-shipping {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   font-size: 12.5px;
-  font-weight: 600;
-  color: #ffffff;
+  font-weight: 700;
+  color: var(--ivory);
   text-transform: uppercase;
   letter-spacing: 1.5px;
   margin: 0 0 14px 0;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 4px rgba(52, 54, 48, 0.45);
 }
 
 .category-banner-title {
-  font-family: 'Playfair Display', 'Georgia', serif;
+  font-family: var(--font-display);
   font-size: 36px;
-  color: #ffffff;
+  color: var(--ivory);
   font-weight: 600;
   margin: 0 0 25px 0;
   max-width: 650px;
   line-height: 1.3;
   letter-spacing: 0.5px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 2px 8px rgba(52, 54, 48, 0.45);
 }
 
 .category-banner-shop-btn {
-  background: #ffffff;
-  border: 1.5px solid #ffffff;
-  color: #2c211e;
+  background: var(--burgundy);
+  border: 1.5px solid rgba(250, 248, 242, 0.4);
+  color: var(--ivory);
   padding: 12px 28px;
   border-radius: 8px;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
   text-transform: capitalize;
   letter-spacing: 0.5px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(52, 54, 48, 0.22);
 }
 
 .category-banner-shop-btn:hover {
-  background: #2c211e;
-  color: #fff;
-  border-color: #2c211e;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-  transform: translateY(-1px);
+  background: var(--ivory);
+  color: var(--burgundy);
+  border-color: var(--ivory);
+  box-shadow: 0 6px 18px rgba(52, 54, 48, 0.28);
+  transform: translateY(-2px);
 }
 
 /* Mobile responsive banner styling */
